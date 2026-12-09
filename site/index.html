@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Akwa Display, first pass</title>
+<style>
+  @font-face { font-family: "Akwa"; src: url("fonts/AkwaDisplay-Bold.otf?v=7"); }
+  :root { --indigo: #1d2a6b; --paper: #f6f4ef; --ink: #141414; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  .row { padding: 48px 64px; border-bottom: 1px solid #e2ded5; }
+  .label { font-size: 13px; color: #8a867d; margin-bottom: 18px; }
+  .big { font-family: "Akwa"; font-size: 150px; line-height: 1; }
+  .mid { font-family: "Akwa"; font-size: 96px; line-height: 1.05; }
+  .indigo { background: var(--indigo); color: #f3efe6; }
+  .indigo .label { color: #aab1d6; }
+</style>
+</head>
+<body>
+  <div class="row"><p class="label">Uppercase</p><p class="mid">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ</p></div>
+  <div class="row"><p class="label">Words</p><p class="big">IGWEBUIKE</p></div>
+  <div class="row indigo"><p class="label">On indigo</p><p class="big">CALABAR</p><p class="mid">ENUGU. ONITSHA. IKOM.</p></div>
+  <div class="row"><p class="label">Headline</p><p class="mid">MARKS THAT CARRY MEANING</p></div>
+</body>
+</html>

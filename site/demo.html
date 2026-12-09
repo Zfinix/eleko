@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akwa Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Akwa Display"; src: url("fonts/AkwaDisplay-Bold.otf?v=11") format("opentype"); font-display: block; }
+:root {
+  --paper: #fbfaf7;
+  --ink: #16161a;
+  --muted: #8a877f;
+  --line: #e7e4dd;
+  --accent: #1f2a66;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--paper); color: var(--ink); font: 400 14px/1.5 Inter, system-ui, sans-serif; }
+.akwa { font-family: "Akwa Display"; font-weight: 400; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+header { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+header .akwa { font-size: 26px; }
+header nav { display: flex; gap: 28px; color: var(--muted); }
+header a { color: inherit; text-decoration: none; transition: color .15s; }
+@media (hover: hover) { header a:hover { color: var(--ink); } }
+
+.hero { padding: 12vh 0 14vh; }
+.hero h1 { font-size: clamp(120px, 24vw, 340px); line-height: .9; letter-spacing: -.01em; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 48px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+.meta b { display: block; color: var(--ink); font-weight: 500; }
+
+section { padding: 120px 0; border-top: 1px solid var(--line); }
+.label { color: var(--muted); margin-bottom: 40px; }
+
+.tester-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-bottom: 32px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg button { font: inherit; color: var(--muted); background: none; border: 0; border-radius: 999px; height: 30px; padding: 0 14px; cursor: pointer; transition: color .15s, background .15s; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:active { transform: scale(.97); }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 180px; height: 2px; background: var(--line); border-radius: 2px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); cursor: pointer; }
+.size-out { font-variant-numeric: tabular-nums; min-width: 44px; color: var(--ink); }
+#tester { font-size: 120px; line-height: 1.05; outline: none; min-height: 1.1em; overflow-wrap: anywhere; caret-color: var(--accent); }
+
+.waterfall p { white-space: nowrap; overflow: hidden; text-overflow: clip; line-height: 1.15; padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 32px; }
+.waterfall p:last-child { border-bottom: 0; }
+.waterfall small { font: 400 12px Inter, sans-serif; color: var(--muted); width: 40px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+.glyphs { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.grid button { aspect-ratio: 1; display: grid; place-items: center; font-family: "Akwa Display"; font-size: 34px; color: var(--ink); background: none; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: background .12s; }
+.grid button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .grid button:hover:not([aria-pressed="true"]) { background: #f1efe9; } }
+.inspect { position: sticky; top: 32px; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.inspect .big { height: 380px; display: grid; place-items: center; font-size: 260px; line-height: 1; position: relative;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% 25%; background-position: 0 12.5%; }
+.inspect dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; padding: 20px 24px; border-top: 1px solid var(--line); color: var(--muted); }
+.inspect dd { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+
+
+footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .glyphs { grid-template-columns: 1fr; }
+  .inspect { position: static; order: -1; }
+  #tester { font-size: 72px; }
+  section { padding: 80px 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="akwa">Akwa</span>
+    <nav><a href="#type">Type</a><a href="#sizes">Sizes</a><a href="#glyphs">Glyphs</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1 class="akwa">Akwa</h1>
+    <div class="meta">
+      <div><b>Akwa Display</b>Bold, 0.2</div>
+      <div><b>77 glyphs</b>A to Z, a to z, 0 to 9</div>
+      <div><b>Display</b>Best from 48px up</div>
+      <div><b>Drawn from</b>Nsibidi marks and adire cloth</div>
+    </div>
+  </div>
+
+  <section id="type">
+    <div class="tester-bar">
+      <div class="seg" role="group">
+        <button data-case="none" aria-pressed="true">Aa</button>
+        <button data-case="uppercase" aria-pressed="false">AA</button>
+        <button data-case="lowercase" aria-pressed="false">aa</button>
+      </div>
+      <input type="range" id="size" min="32" max="240" value="120">
+      <span class="size-out" id="sizeOut">120px</span>
+    </div>
+    <div id="tester" class="akwa" contenteditable="true" spellcheck="false">Cloth dyed in Abeokuta</div>
+  </section>
+
+  <section id="sizes" class="waterfall">
+    <p class="akwa" style="font-size:160px"><small>160</small>Ukara</p>
+    <p class="akwa" style="font-size:112px"><small>112</small>Indigo &amp; ochre</p>
+    <p class="akwa" style="font-size:80px"><small>80</small>Marks that carry meaning</p>
+    <p class="akwa" style="font-size:56px"><small>56</small>Every spiral starts with a single dot</p>
+    <p class="akwa" style="font-size:40px"><small>40</small>Calabar, Enugu, Lagos, Abeokuta, Ibadan, Owerri</p>
+  </section>
+
+  <section id="glyphs">
+    <div class="glyphs">
+      <div class="grid" id="grid"></div>
+      <aside class="inspect">
+        <div class="big akwa" id="big">A</div>
+        <dl><dt>Character</dt><dd id="gChar">A</dd><dt>Unicode</dt><dd id="gCode">U+0041</dd></dl>
+      </aside>
+    </div>
+  </section>
+
+
+  <footer>
+    <span>Akwa Display, 2026</span>
+    <span>Chiziaruhoma Ogbonda</span>
+  </footer>
+</div>
+<script>
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&@!?.,:;'’\"-()/";
+const grid = document.getElementById("grid");
+const big = document.getElementById("big");
+const pick = btn => {
+  grid.querySelectorAll("[aria-pressed=true]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  btn.setAttribute("aria-pressed", "true");
+  const c = btn.textContent;
+  big.textContent = c;
+  document.getElementById("gChar").textContent = c;
+  document.getElementById("gCode").textContent = "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+};
+[...chars].forEach((c, i) => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => pick(b));
+  b.addEventListener("mouseenter", () => matchMedia("(hover: hover)").matches && pick(b));
+  grid.appendChild(b);
+});
+const tester = document.getElementById("tester");
+const size = document.getElementById("size");
+size.addEventListener("input", () => {
+  tester.style.fontSize = size.value + "px";
+  document.getElementById("sizeOut").textContent = size.value + "px";
+});
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  tester.style.textTransform = b.dataset.case;
+}));
+</script>
+</body>
+</html>
