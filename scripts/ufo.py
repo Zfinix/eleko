@@ -25,7 +25,7 @@ NAMES = {
     "̄": "macroncomb", "̆": "brevecomb", "̇": "dotaccentcomb", "̈": "dieresiscomb",
     "̊": "ringcomb", "̋": "hungarumlautcomb", "̌": "caroncomb", "̒": "commaturnedabovecomb",
     "̣": "dotbelowcomb", "̦": "commaaccentcomb", "̧": "cedillacomb", "̨": "ogonekcomb",
-    " ": "nbspace", "−": "minus", "€": "euro", "ẞ": "Germandbls", "Đ": "Dcroat",
+    "−": "minus", "€": "euro", "ẞ": "Germandbls", "Đ": "Dcroat",
     "đ": "dcroat", "Ș": "Scommaaccent", "ș": "scommaaccent", "Ț": "Tcommaaccent",
     "ț": "tcommaaccent", "Ţ": "Tcedilla", "ţ": "tcedilla", "Ģ": "Gcommaaccent",
     "ģ": "gcommaaccent", "Ķ": "Kcommaaccent", "ķ": "kcommaaccent", "Ļ": "Lcommaaccent",
@@ -38,11 +38,13 @@ SPACING = {
     "˘": "̆", "˙": "̇", "¨": "̈", "˚": "̊", "˝": "̋",
     "ˇ": "̌", "¸": "̧", "˛": "̨",
 }
-BELOW = {"̣", "̦", "̧", "̨"}
-COMMA_BELOW = set("GKLNgkln")
+BELOW = {"̣", "̦", "̧", "̨", "̩"}
+COMMA_BELOW = set("GKLNRgklnr")
 ASCENDERS = set("bdhklþħđ")
 ALT_CARON = set("dlLt")
-EXTRA = "ẸẹỌọṢṣỊịỤụṄṅǸǹḾḿ"
+EXTRA = "ẸẹỌọṢṣỊịỤụṄṅǸǹḾḿĔĕĨĩĬĭĲĳĿŀŊŋŌōŎŏŖŗŜŝŢţŦŧŨũŬŭſƷǍǎǓǔǤǥǦǧǨǩǮǯǾǿȞȟʒʻẼẽ₹◌\u2028\u2029\u0329ʼƁɓƊɗƘƙƳƴƆɔƐɛƝɲƟɵǏǐǑǒỆệỘộ"
+MATH = "+−=<>×÷"
+SOFT_DOTTED = {"i": "ı", "j": "ȷ", "į": "ı̨", "ị": "ı̣"}
 
 
 def gname(key):
@@ -64,7 +66,7 @@ def codepoints():
         line = line.split("#")[0].strip()
         if line.startswith("0x"):
             cps.append(int(line, 16))
-    return cps + [ord(c) for c in EXTRA]
+    return list(dict.fromkeys(cps + [ord(c) for c in EXTRA]))
 
 
 def fitted(contours):
@@ -106,13 +108,20 @@ def build_glyphs():
         cs = [[[(int(round(float(x + dx))), y) for x, y in seg] for seg in c] for c in cs]
         width = int(round(float(bounds(cs)[2] + g["rsb"])))
         glyphs[name] = SimpleNamespace(name=name, contours=cs, components=[], width=width, unicodes=uni, anchors=[], mark=False, key=key)
+    target = glyphs[gname("+")].width
+    for ch in MATH:
+        g = glyphs[gname(ch)]
+        x0, _, x1, _ = bounds(g.contours)
+        dx = int(round(float((target - (x1 - x0)) / 2 - x0)))
+        g.contours = [[[(x + dx, y) for x, y in seg] for seg in c] for c in g.contours]
+        g.width = target
     return glyphs
 
 
 def top_of(key):
     if key in ASCENDERS:
         return ASC + 60
-    if key.isupper() or key in "ÆŒÞÐ":
+    if key.isupper() or key in "ÆŒÞÐƆƐƝƁƊƘƳƟ":
         return T + 60
     return XT + 20
 
@@ -125,6 +134,11 @@ def add_anchors(glyphs):
             if g.contours:
                 x0, y0, x1, y1 = bounds(g.contours)
                 g.anchors.append({"name": "bottom" if below else "top", "x": 0, "y": int(round(float(y0 - 30 if below else y1 + 30)))})
+            continue
+        if g.key == "◌":
+            x0, y0, x1, y1 = bounds(g.contours)
+            cx = int(round(float((x0 + x1) / 2)))
+            g.anchors = [{"name": "top", "x": cx, "y": XT + 20}, {"name": "bottom", "x": cx, "y": 0}, {"name": "ogonek", "x": int(x1) - 40, "y": 0}]
             continue
         if len(g.key) != 1 or not g.contours or not unicodedata.category(g.key).startswith("L"):
             continue
@@ -159,43 +173,79 @@ def compose(glyphs):
             g = SimpleNamespace(name=name, contours=[], components=[], width=240, unicodes=[cp], anchors=[], mark=False, key=ch)
         elif ch == "­":
             g = SimpleNamespace(name=name, contours=[], components=[(by_char["-"].name, 0, 0)], width=by_char["-"].width, unicodes=[cp], anchors=[], mark=False, key=ch)
+        elif ch in "\u2028\u2029":
+            g = SimpleNamespace(name=name, contours=[], components=[], width=0, unicodes=[cp], anchors=[], mark=False, key=ch)
+        elif ch in "Ĳĳ":
+            a, b = (by_char["I"], by_char["J"]) if ch == "Ĳ" else (by_char["i"], by_char["j"])
+            g = SimpleNamespace(name=name, contours=[], components=[(a.name, 0, 0), (b.name, a.width, 0)], width=a.width + b.width, unicodes=[cp], anchors=[], mark=False, key=ch)
+        elif ch in "Ŀŀ":
+            b, dot = by_char[ch.translate(str.maketrans("Ŀŀ", "Ll"))], by_char["·"]
+            x = 250 if ch == "Ŀ" else b.width - 20
+            width = b.width if ch == "Ŀ" else x + dot.width
+            g = SimpleNamespace(name=name, contours=[], components=[(b.name, 0, 0), (dot.name, x, 0)], width=width, unicodes=[cp], anchors=[], mark=False, key=ch)
         else:
             parts = unicodedata.normalize("NFD", ch)
-            base, marks = parts[0], list(parts[1:])
-            if not marks:
+            if len(parts) < 2:
                 print("no recipe for", hex(cp), name)
                 continue
-            if base in "ij" and any(m not in BELOW for m in marks):
-                base = "ı" if base == "i" else "ȷ"
-            b = by_char[base]
-            comps = [(b.name, 0, 0)]
-            stack_top = anchor(b, "top")
-            stack_bottom = anchor(b, "bottom")
-            for mk in marks:
-                if mk == "̧" and base in COMMA_BELOW:
-                    mk = "̦"
-                if ch == "ģ":
-                    mk = "̒"
-                if mk == "̌" and base in ALT_CARON:
-                    a = anchor(b, "caron")
-                    comps.append(("caroncomb.alt", a["x"] - 10, a["y"] - 760 + 10))
-                    continue
-                m = by_char[mk]
-                if mk in BELOW:
-                    at = anchor(b, "ogonek") if mk == "̨" else stack_bottom
-                    comps.append((m.name, at["x"], at["y"]))
-                else:
-                    dy = stack_top["y"] - XT
-                    comps.append((m.name, stack_top["x"], dy))
-                    stack_top = {"x": stack_top["x"], "y": dy + anchor(m, "top")["y"]}
-            inherited = [dict(a) for a in b.anchors if a["name"] != "caron"]
-            for a in inherited:
-                if a["name"] == "top":
-                    a.update(x=int(stack_top["x"]), y=int(stack_top["y"]))
-            g = SimpleNamespace(name=name, contours=[], components=comps, width=b.width, unicodes=[cp], anchors=inherited, mark=False, key=ch)
+            g = combine(by_char, name, ch, parts[0], list(parts[1:]), [cp])
         glyphs[name] = g
         made.append(name)
+    for ch, plain in SOFT_DOTTED.items():
+        if len(plain) > 1:
+            name = gname(ch) + ".dotless"
+            glyphs[name] = combine(by_char, name, name, plain[0], list(plain[1:]), [])
+            made.append(name)
+    i, j = by_char["ı"], by_char["ȷ"]
+    glyphs["ij.dotless"] = SimpleNamespace(name="ij.dotless", contours=[], components=[(i.name, 0, 0), (j.name, by_char["i"].width, 0)], width=glyphs["ij"].width, unicodes=[], anchors=[], mark=False, key="ij.dotless")
+    made.append("ij.dotless")
     return made
+
+
+def combine(by_char, name, ch, base, marks, unicodes):
+    if base in "ij" and any(m not in BELOW for m in marks):
+        base = "ı" if base == "i" else "ȷ"
+    b = by_char[base]
+    comps = [(b.name, 0, 0)]
+    stack_top = anchor(b, "top")
+    stack_bottom = anchor(b, "bottom")
+    for mk in marks:
+        if mk == "̧" and base in COMMA_BELOW:
+            mk = "̦"
+        if ch == "ģ":
+            mk = "̒"
+        if mk == "̌" and base in ALT_CARON:
+            a = anchor(b, "caron")
+            comps.append(("caroncomb.alt", a["x"] - 10, a["y"] - 760 + 10))
+            continue
+        m = by_char[mk]
+        if mk in BELOW:
+            at = anchor(b, "ogonek") if mk == "̨" else stack_bottom
+            comps.append((m.name, at["x"], at["y"]))
+        else:
+            dy = stack_top["y"] - XT
+            comps.append((m.name, stack_top["x"], dy))
+            stack_top = {"x": stack_top["x"], "y": dy + anchor(m, "top")["y"]}
+    inherited = [dict(a) for a in b.anchors if a["name"] != "caron"]
+    for a in inherited:
+        if a["name"] == "top":
+            a.update(x=int(stack_top["x"]), y=int(stack_top["y"]))
+    return SimpleNamespace(name=name, contours=[], components=comps, width=b.width, unicodes=unicodes, anchors=inherited, mark=False, key=ch)
+
+
+def full_bounds(glyphs, name, dx=0, dy=0):
+    g = glyphs[name]
+    boxes = []
+    if g.contours:
+        x0, y0, x1, y1 = bounds(g.contours)
+        boxes.append((x0 + dx, y0 + dy, x1 + dx, y1 + dy))
+    for base, cx, cy in g.components:
+        box = full_bounds(glyphs, base, dx + cx, dy + cy)
+        if box:
+            boxes.append(box)
+    if not boxes:
+        return None
+    return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
 def kern_groups(glyphs):
@@ -207,6 +257,9 @@ def kern_groups(glyphs):
 
 
 def write(glyphs, order):
+    boxes = [b for b in (full_bounds(glyphs, n) for n in order) if b]
+    top = int(np.ceil(max(b[3] for b in boxes) / 10) * 10)
+    bottom = min(-280, int(np.floor(min(b[1] for b in boxes) / 10) * 10))
     if OUT.exists():
         shutil.rmtree(OUT)
     writer = UFOWriter(OUT, formatVersion=3)
@@ -220,8 +273,8 @@ def write(glyphs, order):
         openTypeNameLicense="This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
         openTypeNameLicenseURL="https://openfontlicense.org",
         openTypeOS2WeightClass=400, openTypeOS2WidthClass=5, openTypeOS2Type=[], openTypeOS2VendorID="NONE",
-        openTypeOS2Selection=[7], openTypeOS2TypoAscender=920, openTypeOS2TypoDescender=-280, openTypeOS2TypoLineGap=0,
-        openTypeHheaAscender=920, openTypeHheaDescender=-280, openTypeHheaLineGap=0,
+        openTypeOS2Selection=[7, 8], openTypeOS2TypoAscender=top, openTypeOS2TypoDescender=bottom, openTypeOS2TypoLineGap=0,
+        openTypeHheaAscender=top, openTypeHheaDescender=bottom, openTypeHheaLineGap=0,
         postscriptUnderlinePosition=-150, postscriptUnderlineThickness=50,
     )
     writer.writeInfo(info)
@@ -262,7 +315,20 @@ def write(glyphs, order):
 
 
 def features(glyphs):
-    return "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem latn CAT;\n\nfeature locl {\n  script latn;\n  language CAT;\n  sub l periodcentered' l by periodcentered.loclCAT;\n  sub L periodcentered' L by periodcentered.loclCAT.case;\n} locl;\n"
+    top = " ".join(g.name for g in glyphs.values() if g.mark and g.key not in BELOW)
+    below = " ".join(g.name for g in glyphs.values() if g.mark and g.key in BELOW)
+    soft = [gname(c) for c in SOFT_DOTTED] + ["ij"]
+    dotless = [gname(c[0]) if len(c) == 1 else gname(k) + ".dotless" for k, c in SOFT_DOTTED.items()] + ["ij.dotless"]
+    ccmp = (
+        f"@MarkTop = [{top}];\n@MarkBelow = [{below}];\n"
+        f"@SoftDotted = [{' '.join(soft)}];\n@SoftDottedless = [{' '.join(dotless)}];\n\n"
+        "feature ccmp {\n"
+        "  sub @SoftDotted' @MarkTop by @SoftDottedless;\n"
+        "  sub @SoftDotted' @MarkBelow @MarkTop by @SoftDottedless;\n"
+        "  sub @SoftDotted' @MarkBelow @MarkBelow @MarkTop by @SoftDottedless;\n"
+        "} ccmp;\n\n"
+    )
+    return "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem latn CAT;\n\n" + ccmp + "feature locl {\n  script latn;\n  language CAT;\n  sub l periodcentered' l by periodcentered.loclCAT;\n  sub L periodcentered' L by periodcentered.loclCAT.case;\n} locl;\n"
 
 
 def main():

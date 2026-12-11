@@ -3,11 +3,15 @@ from pathlib import Path
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.misc.timeTools import timestampNow
+from fontTools.otlLib.builder import buildStatTable
 from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import newTable
 from fontTools.ttLib.tables import ttProgram
+from fontTools.ttLib.tables._g_l_y_f import OVERLAP_COMPOUND
 from fontTools.ufoLib import UFOReader
+import pathops
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "sources" / "Eleko-Regular.ufo"
@@ -59,6 +63,24 @@ def kern_feature(groups, kerning):
     return out + "} kern;\n\n"
 
 
+def flag_overlaps(font):
+    gset = font.getGlyphSet()
+    for n, g in font["glyf"].glyphs.items():
+        if not g.isComposite():
+            continue
+        parts = []
+        for c in g.components:
+            p = pathops.Path()
+            gset[c.glyphName].draw(TransformPen(p.getPen(glyphSet=gset), (1, 0, 0, 1, c.x, c.y)))
+            p.simplify()
+            parts.append(p)
+        union = pathops.Path()
+        for p in parts:
+            union = pathops.op(union, p, pathops.PathOp.UNION)
+        if sum(abs(p.area) for p in parts) - abs(union.area) > 1:
+            g.components[0].flags |= OVERLAP_COMPOUND
+
+
 def build():
     reader = UFOReader(SRC)
     info = Info()
@@ -91,6 +113,7 @@ def build():
         tg.recalcBounds(glyf)
         metrics[n] = (int(g.width), getattr(tg, "xMin", 0))
     fb.setupHorizontalMetrics(metrics)
+    flag_overlaps(fb.font)
     fb.setupHorizontalHeader(ascent=info.openTypeHheaAscender, descent=info.openTypeHheaDescender, lineGap=0)
 
     ymax = max(getattr(glyf[n], "yMax", 0) for n in order)
@@ -115,7 +138,7 @@ def build():
     }, windows=True, mac=False)
     fb.setupOS2(
         version=4, usWeightClass=400, usWidthClass=5, fsType=0, achVendID="NONE",
-        fsSelection=(1 << 6) | (1 << 7),
+        fsSelection=(1 << 6) | (1 << 7) | (1 << 8),
         sTypoAscender=info.openTypeOS2TypoAscender, sTypoDescender=info.openTypeOS2TypoDescender, sTypoLineGap=0,
         usWinAscent=int(ymax), usWinDescent=int(-ymin),
         sxHeight=info.xHeight, sCapHeight=info.capHeight,
@@ -137,9 +160,13 @@ def build():
     prep.program = ttProgram.Program()
     prep.program.fromAssembly(["PUSHW[]", "511", "SCANCTRL[]", "PUSHB[]", "4", "SCANTYPE[]"])
     fb.font["prep"] = prep
+    meta = newTable("meta")
+    meta.data = {"dlng": "Latn", "slng": "Latn"}
+    fb.font["meta"] = meta
 
     fea = reader.readFeatures() + "\n" + kern_feature(reader.readGroups(), reader.readKerning()) + mark_features(glyphs, order)
     addOpenTypeFeaturesFromString(fb.font, fea)
+    buildStatTable(fb.font, [{"tag": "wght", "name": "Weight", "values": [{"value": 400, "name": "Regular", "flags": 0x2}]}], elidedFallbackName="Regular")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fb.font.save(OUT)

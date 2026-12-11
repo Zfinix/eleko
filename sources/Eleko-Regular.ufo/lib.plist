@@ -170,7 +170,37 @@
       <string>registered</string>
       <string>degree</string>
       <string>trademark</string>
-      <string>nbspace</string>
+      <string>Eng</string>
+      <string>eng</string>
+      <string>uni01B7</string>
+      <string>uni0292</string>
+      <string>longs</string>
+      <string>uni02BB</string>
+      <string>Tbar</string>
+      <string>tbar</string>
+      <string>uni01E4</string>
+      <string>uni01E5</string>
+      <string>uni20B9</string>
+      <string>uni25CC</string>
+      <string>uni0329</string>
+      <string>uni02BC</string>
+      <string>uni0186</string>
+      <string>uni0254</string>
+      <string>uni0190</string>
+      <string>uni025B</string>
+      <string>uni019D</string>
+      <string>uni0272</string>
+      <string>uni0181</string>
+      <string>uni0253</string>
+      <string>uni018A</string>
+      <string>uni0257</string>
+      <string>uni0198</string>
+      <string>uni0199</string>
+      <string>uni01B3</string>
+      <string>uni01B4</string>
+      <string>uni019F</string>
+      <string>uni0275</string>
+      <string>uni00A0</string>
       <string>grave</string>
       <string>dieresis</string>
       <string>macron</string>
@@ -345,6 +375,59 @@
       <string>uni01F9</string>
       <string>uni1E3E</string>
       <string>uni1E3F</string>
+      <string>Ebreve</string>
+      <string>ebreve</string>
+      <string>Itilde</string>
+      <string>itilde</string>
+      <string>Ibreve</string>
+      <string>ibreve</string>
+      <string>IJ</string>
+      <string>ij</string>
+      <string>Ldot</string>
+      <string>ldot</string>
+      <string>Omacron</string>
+      <string>omacron</string>
+      <string>Obreve</string>
+      <string>obreve</string>
+      <string>uni0156</string>
+      <string>uni0157</string>
+      <string>Scircumflex</string>
+      <string>scircumflex</string>
+      <string>Tcedilla</string>
+      <string>tcedilla</string>
+      <string>Utilde</string>
+      <string>utilde</string>
+      <string>Ubreve</string>
+      <string>ubreve</string>
+      <string>uni01CD</string>
+      <string>uni01CE</string>
+      <string>uni01D3</string>
+      <string>uni01D4</string>
+      <string>Gcaron</string>
+      <string>gcaron</string>
+      <string>uni01E8</string>
+      <string>uni01E9</string>
+      <string>uni01EE</string>
+      <string>uni01EF</string>
+      <string>Oslashacute</string>
+      <string>oslashacute</string>
+      <string>uni021E</string>
+      <string>uni021F</string>
+      <string>uni1EBC</string>
+      <string>uni1EBD</string>
+      <string>uni2028</string>
+      <string>uni2029</string>
+      <string>uni01CF</string>
+      <string>uni01D0</string>
+      <string>uni01D1</string>
+      <string>uni01D2</string>
+      <string>uni1EC6</string>
+      <string>uni1EC7</string>
+      <string>uni1ED8</string>
+      <string>uni1ED9</string>
+      <string>iogonek.dotless</string>
+      <string>uni1ECB.dotless</string>
+      <string>ij.dotless</string>
     </array>
     <key>public.postscriptNames</key>
     <dict/>

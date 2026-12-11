@@ -1222,6 +1222,195 @@ def _trademark(m):
     m.post = (0.85, 0, 0, 0.85, 0, 100)
 
 
+@glyph("\u014A", 70, 60)
+def _Eng(m):
+    m.stroke(0, B, start=0.75, end=0.6, soft=26).c(-8, 260, -8, 480, 0, T).c(120, 420, 330, 280, 450, B)
+    m.stroke(450, T, start=0.7, end=0.4).c(458, 450, 446, 100, 450, -60).arc(344, -60, 106, 100, 0, -170).curl(52, 420, -1)
+
+
+@glyph("\u014B", 60, 20)
+def _eng(m):
+    m.stroke(0, XT, start=0.7, end=0.75).c(-6, 330, -6, 180, 0, B)
+    m.stroke(0, 320, start=0.9, end=0.4).c(50, XT + 25, 320, XT + 45, 336, 300).c(342, 200, 334, 20, 340, -80).arc(234, -80, 106, 100, 0, -170).curl(52, 420, -1)
+
+
+@glyph("\u01B7", 40, 40)
+def _Ezh(m):
+    m.stroke(10, T - 10, start=0.5, end=0.8, soft=30).c(150, T + 20, 320, T - 20, 460, T).c(390, 540, 310, 420, 230, 352).arc(230, 202, 215, 150, 90, -150).curl(52, 420, -1)
+
+
+@glyph("\u0292", 40, 30)
+def _ezh(m):
+    m.stroke(10, XT - 6, start=0.5, end=0.8, soft=26).c(100, XT + 14, 230, XT - 16, 340, XT).c(290, 340, 230, 260, 180, 200).arc(180, 30, 180, 170, 90, -150).curl(52, 420, -1)
+
+
+@glyph("\u017F", 30, 0)
+def _longs(m):
+    m.stroke(110, B, start=0.7, end=0.4).c(100, 300, 98, 520, 130, 610).c(160, 690, 260, 720, 330, 670).curl(52, 420, -1)
+
+
+@glyph("\u02BB", 40, 40)
+def _commaturned(m):
+    _quoteleft(m)
+
+
+@glyph("\u0166", 30, 30)
+def _Tbar(m):
+    _T(m)
+    hbar(m, 130, 390, 340)
+
+
+@glyph("\u0167", 20, 20)
+def _tbar(m):
+    _t(m)
+    hbar(m, 0, 220, 270)
+
+
+@glyph("\u01E4", 45, 30)
+def _Gstroke(m):
+    _G(m)
+    hbar(m, 400, 640, 200)
+
+
+@glyph("\u01E5", 40, 0)
+def _gstroke(m):
+    _g(m)
+    hbar(m, 240, 480, 10)
+
+
+@glyph("\u20B9", 40, 40)
+def _rupee(m):
+    hbar(m, 0, 420, T)
+    hbar(m, 0, 420, 500)
+    m.stroke(80, T, start=0.9, end=0.7).arc(80, 500, 210, 148, 90, -90).to(20, 352)
+    m.stroke(60, 352, start=0.7, end=0.5, soft=20).c(160, 300, 280, 170, 360, B + 10).curl(52, 420, 1)
+
+
+@glyph("\u25CC", 60, 60)
+def _dottedcircle(m):
+    for i in range(12):
+        a = math.radians(90 + i * 30)
+        m.dot(220 + 210 * math.cos(a), 250 + 210 * math.sin(a), 22)
+
+
+@glyph("\u0329", None, None)
+def _verticallinebelowcomb(m):
+    m.stroke(0, -70, start=0.9, end=0.5, scale=0.8).c(-4, -120, 4, -170, 0, -220)
+
+
+@glyph("\u02BC", 40, 40)
+def _apostrophemod(m):
+    _quoteright(m)
+
+
+@glyph("\u0186", 30, 45)
+def _Oopen(m):
+    _C(m)
+    m.post = (-1, 0, 0, 1, 0, 0)
+
+
+@glyph("\u0254", 30, 40)
+def _oopen(m):
+    _c(m)
+    m.post = (-1, 0, 0, 1, 0, 0)
+
+
+@glyph("\u0190", 40, 40)
+def _Eopen(m):
+    _3(m)
+    m.post = (-1, 0, 0, 1, 0, 0)
+
+
+@glyph("\u025B", 40, 40)
+def _eopen(m):
+    m.arc(170, 352, 140, 100, 150, -90, start=0.5, end=0.8).arc(170, 152, 165, 103, 90, -150).curl(52, 420, -1)
+    m.post = (-1, 0, 0, 1, 0, 0)
+
+
+@glyph("\u019D", 40, 70)
+def _Nhookleft(m):
+    m.stroke(0, T, start=0.75, end=0.4).c(-8, 450, 8, 100, 0, -60).arc(-106, -60, 106, 100, 0, -170).curl(52, 420, -1)
+    m.stroke(0, T, start=0.75, end=0.6, soft=26).c(120, 420, 330, 280, 450, B).c(458, 260, 458, 480, 450, T)
+
+
+@glyph("\u0272", 30, 20)
+def _nhookleft(m):
+    m.stroke(0, XT, start=0.7, end=0.4).c(-6, 330, -6, 100, 0, -80).arc(-106, -80, 106, 100, 0, -170).curl(52, 420, -1)
+    flick(m.stroke(0, 320, start=0.9, end=0.5).c(50, XT + 25, 320, XT + 45, 336, 300).c(342, 200, 334, 120, 340, B + 26), 340)
+
+
+def hook_left(m, x, y0, y1):
+    m.stroke(x, y0, start=0.8, end=0.7).c(x - 16, 250, x - 16, 450, x, y1 - 40).c(x + 8, y1 + 70, x - 80, y1 + 110, x - 150, y1 + 40).curl(46, 400, 1)
+
+
+def hook_right(m, x, y0, y1):
+    m.stroke(x, y0, start=0.8, end=0.7).c(x - 8, 250, x - 8, 450, x, y1 - 60).c(x - 6, y1 + 50, x + 90, y1 + 90, x + 150, y1 + 20).curl(46, 400, -1)
+
+
+@glyph("\u0181", 40, 40)
+def _Bhook(m):
+    hook_left(m, 0, B, T)
+    m.stroke(0, T, start=1, end=0.6).to(150, T).arc(150, 517, 150, 131, 90, -90).to(30, 386)
+    m.stroke(30, 386, start=0.6, end=0.9).to(180, 386).arc(180, 219, 180, 167, 90, -90).to(0, B)
+
+
+@glyph("\u0253", 60, 40)
+def _bhook(m):
+    hook_right(m, 0, B, ASC)
+    m.arc(205, XM, 190, 205, 160, -165, start=0.6, end=0.6)
+
+
+@glyph("\u018A", 40, 45)
+def _Dhook(m):
+    hook_left(m, 0, B, T)
+    m.stroke(0, T, start=1, end=1).to(190, T).arc(190, M, 310, 298, 90, -90).to(0, B)
+
+
+@glyph("\u0257", 40, 10)
+def _dhook(m):
+    bowl(m)
+    flick(m.stroke(366, ASC - 40, start=0.6, end=0.5).c(357, 500, 357, 250, 366, B + 26), 366)
+    m.stroke(362, ASC - 80, start=0.9, end=0.7).c(360, ASC + 20, 456, ASC + 60, 516, ASC - 10).curl(46, 400, -1)
+
+
+@glyph("\u0198", 70, 20)
+def _Khook(m):
+    hook_right(m, 0, B, T)
+    m.stroke(440, T, start=0.45, end=0.45, soft=26).c(300, 520, 90, 400, -50, 330).c(120, 300, 300, 200, 420, 60).curl(60, 420, 1)
+
+
+@glyph("\u0199", 60, 20)
+def _khook(m):
+    hook_right(m, 0, B, ASC)
+    m.stroke(330, XT, start=0.45, end=0.45, soft=24).c(230, 380, 90, 300, -40, 250).c(100, 220, 240, 140, 340, B + 10).curl(52, 420, 1)
+
+
+@glyph("\u01B3", 30, 30)
+def _Yhook(m):
+    m.stroke(0, T, start=0.55, end=0.7, soft=24).c(20, 470, 160, 340, 270, 330)
+    m.stroke(540, T, start=0.55, end=0.6, soft=24).c(520, 470, 380, 330, 270, 320).c(250, 220, 290, 140, 270, B)
+    m.stroke(536, T - 40, start=0.9, end=0.7).c(540, T + 50, 620, T + 80, 690, T + 10).curl(46, 400, -1)
+
+
+@glyph("\u01B4", 25, 25)
+def _yhook(m):
+    m.stroke(0, XT, start=0.55, end=0.7, soft=24).c(30, 300, 120, 160, 200, 130)
+    m.stroke(395, XT, start=0.55, end=0.4, soft=24).c(360, 250, 240, -20, 120, -120).curl(52, 420, -1)
+    m.stroke(392, XT - 40, start=0.9, end=0.7).c(396, XT + 50, 476, XT + 80, 546, XT + 10).curl(46, 400, -1)
+
+
+@glyph("\u019F", 45, 45)
+def _Obar(m):
+    _O(m)
+    hbar(m, -20, 620, M)
+
+
+@glyph("\u0275", 40, 40)
+def _obar(m):
+    _o(m)
+    hbar(m, -20, 420, XM)
+
+
 def outline(m):
     path = pathops.Path()
     for s in m.strokes:

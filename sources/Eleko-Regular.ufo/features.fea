@@ -2,6 +2,17 @@ languagesystem DFLT dflt;
 languagesystem latn dflt;
 languagesystem latn CAT;
 
+@MarkTop = [acutecomb gravecomb circumflexcomb caroncomb tildecomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb commaturnedabovecomb caroncomb.alt];
+@MarkBelow = [commaaccentcomb cedillacomb ogonekcomb dotbelowcomb uni0329];
+@SoftDotted = [i j iogonek uni1ECB ij];
+@SoftDottedless = [idotless jdotless iogonek.dotless uni1ECB.dotless ij.dotless];
+
+feature ccmp {
+  sub @SoftDotted' @MarkTop by @SoftDottedless;
+  sub @SoftDotted' @MarkBelow @MarkTop by @SoftDottedless;
+  sub @SoftDotted' @MarkBelow @MarkBelow @MarkTop by @SoftDottedless;
+} ccmp;
+
 feature locl {
   script latn;
   language CAT;
