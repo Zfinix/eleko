@@ -1,0 +1,280 @@
+import json
+import shutil
+import sys
+import unicodedata
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+from fontTools import agl
+from fontTools.ufoLib import UFOWriter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fit
+import kern
+from draw import ASC, CAP, T, XT
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "sources" / "Eleko-Regular.ufo"
+CORE = ROOT / "sources" / "glyphset.nam"
+VERSION = (1, 0)
+
+NAMES = {
+    " ": "space", " ": "uni00A0", ".": "period", "ı": "idotless", "ȷ": "jdotless",
+    "̀": "gravecomb", "́": "acutecomb", "̂": "circumflexcomb", "̃": "tildecomb",
+    "̄": "macroncomb", "̆": "brevecomb", "̇": "dotaccentcomb", "̈": "dieresiscomb",
+    "̊": "ringcomb", "̋": "hungarumlautcomb", "̌": "caroncomb", "̒": "commaturnedabovecomb",
+    "̣": "dotbelowcomb", "̦": "commaaccentcomb", "̧": "cedillacomb", "̨": "ogonekcomb",
+    " ": "nbspace", "−": "minus", "€": "euro", "ẞ": "Germandbls", "Đ": "Dcroat",
+    "đ": "dcroat", "Ș": "Scommaaccent", "ș": "scommaaccent", "Ț": "Tcommaaccent",
+    "ț": "tcommaaccent", "Ţ": "Tcedilla", "ţ": "tcedilla", "Ģ": "Gcommaaccent",
+    "ģ": "gcommaaccent", "Ķ": "Kcommaaccent", "ķ": "kcommaaccent", "Ļ": "Lcommaaccent",
+    "ļ": "lcommaaccent", "Ņ": "Ncommaaccent", "ņ": "ncommaaccent", "İ": "Idotaccent",
+    "­": "softhyphen",
+}
+
+SPACING = {
+    "`": "̀", "´": "́", "ˆ": "̂", "˜": "̃", "¯": "̄",
+    "˘": "̆", "˙": "̇", "¨": "̈", "˚": "̊", "˝": "̋",
+    "ˇ": "̌", "¸": "̧", "˛": "̨",
+}
+BELOW = {"̣", "̦", "̧", "̨"}
+COMMA_BELOW = set("GKLNgkln")
+ASCENDERS = set("bdhklþħđ")
+ALT_CARON = set("dlLt")
+EXTRA = "ẸẹỌọṢṣỊịỤụṄṅǸǹḾḿ"
+
+
+def gname(key):
+    if len(key) > 1:
+        return key
+    if key in NAMES:
+        return NAMES[key]
+    if key.isascii() and key.isalpha():
+        return key
+    name = agl.UV2AGL.get(ord(key))
+    if name and "." not in name:
+        return name
+    return f"uni{ord(key):04X}"
+
+
+def codepoints():
+    cps = []
+    for line in CORE.read_text().splitlines():
+        line = line.split("#")[0].strip()
+        if line.startswith("0x"):
+            cps.append(int(line, 16))
+    return cps + [ord(c) for c in EXTRA]
+
+
+def fitted(contours):
+    out = []
+    for c in contours:
+        segs = fit.fit_contour(c)
+        if segs:
+            out.append([[tuple(int(round(float(v))) for v in q) for q in seg] for seg in segs])
+    return out
+
+
+def bounds(cs):
+    pts = np.array([q for c in cs for seg in c for q in seg])
+    return pts[:, 0].min(), pts[:, 1].min(), pts[:, 0].max(), pts[:, 1].max()
+
+
+def band_x(cs, y0, y1, mode="mid"):
+    pts = np.array([fit.bezier([np.array(q) for q in seg], t) for c in cs for seg in c for t in np.linspace(0, 1, 9)])
+    sel = pts[(pts[:, 1] >= y0) & (pts[:, 1] <= y1)]
+    if not len(sel):
+        sel = pts
+    if mode == "max":
+        return float(sel[:, 0].max())
+    return float((sel[:, 0].min() + sel[:, 0].max()) / 2)
+
+
+def build_glyphs():
+    data = json.loads((ROOT / "build" / "outlines.json").read_text())
+    glyphs = {}
+    for key, g in data.items():
+        name = gname(key)
+        cs = fitted(g["contours"])
+        uni = [ord(key)] if len(key) == 1 else []
+        if g["lsb"] is None:
+            glyphs[name] = SimpleNamespace(name=name, contours=cs, components=[], width=0, unicodes=uni, anchors=[], mark=True, key=key)
+            continue
+        xmin = bounds(cs)[0]
+        dx = g["lsb"] - xmin
+        cs = [[[(int(round(float(x + dx))), y) for x, y in seg] for seg in c] for c in cs]
+        width = int(round(float(bounds(cs)[2] + g["rsb"])))
+        glyphs[name] = SimpleNamespace(name=name, contours=cs, components=[], width=width, unicodes=uni, anchors=[], mark=False, key=key)
+    return glyphs
+
+
+def top_of(key):
+    if key in ASCENDERS:
+        return ASC + 60
+    if key.isupper() or key in "ÆŒÞÐ":
+        return T + 60
+    return XT + 20
+
+
+def add_anchors(glyphs):
+    for g in glyphs.values():
+        if g.mark:
+            below = g.key in BELOW
+            g.anchors = [{"name": "_bottom" if below else "_top", "x": 0, "y": 0 if below else XT}]
+            if g.contours:
+                x0, y0, x1, y1 = bounds(g.contours)
+                g.anchors.append({"name": "bottom" if below else "top", "x": 0, "y": int(round(float(y0 - 30 if below else y1 + 30)))})
+            continue
+        if len(g.key) != 1 or not g.contours or not unicodedata.category(g.key).startswith("L"):
+            continue
+        top = top_of(g.key)
+        g.anchors = [
+            {"name": "top", "x": int(round(band_x(g.contours, top - 140, top + 200))), "y": top},
+            {"name": "bottom", "x": int(round(band_x(g.contours, -40, 120))), "y": 0},
+            {"name": "ogonek", "x": int(round(band_x(g.contours, -40, 120, "max") - 40)), "y": 0},
+        ]
+        if g.key in ALT_CARON:
+            stem_top = {"t": XT + 170, "L": T}.get(g.key, ASC)
+            g.anchors.append({"name": "caron", "x": int(round(band_x(g.contours, stem_top - 160, stem_top, "max") + 40)), "y": stem_top})
+
+
+def anchor(g, name):
+    return next(a for a in g.anchors if a["name"] == name)
+
+
+def compose(glyphs):
+    by_char = {g.key: g for g in glyphs.values() if len(g.key) == 1}
+    made = []
+    for cp in codepoints():
+        ch = chr(cp)
+        if ch in by_char or ch == " ":
+            continue
+        name = gname(ch)
+        if ch in SPACING:
+            mark = by_char[SPACING[ch]]
+            x0, y0, x1, y1 = bounds(mark.contours)
+            g = SimpleNamespace(name=name, contours=[], components=[(mark.name, 60 - x0, 0)], width=int(round(float(x1 - x0 + 120))), unicodes=[cp], anchors=[], mark=False, key=ch)
+        elif ch in (" ",):
+            g = SimpleNamespace(name=name, contours=[], components=[], width=240, unicodes=[cp], anchors=[], mark=False, key=ch)
+        elif ch == "­":
+            g = SimpleNamespace(name=name, contours=[], components=[(by_char["-"].name, 0, 0)], width=by_char["-"].width, unicodes=[cp], anchors=[], mark=False, key=ch)
+        else:
+            parts = unicodedata.normalize("NFD", ch)
+            base, marks = parts[0], list(parts[1:])
+            if not marks:
+                print("no recipe for", hex(cp), name)
+                continue
+            if base in "ij" and any(m not in BELOW for m in marks):
+                base = "ı" if base == "i" else "ȷ"
+            b = by_char[base]
+            comps = [(b.name, 0, 0)]
+            stack_top = anchor(b, "top")
+            stack_bottom = anchor(b, "bottom")
+            for mk in marks:
+                if mk == "̧" and base in COMMA_BELOW:
+                    mk = "̦"
+                if ch == "ģ":
+                    mk = "̒"
+                if mk == "̌" and base in ALT_CARON:
+                    a = anchor(b, "caron")
+                    comps.append(("caroncomb.alt", a["x"] - 10, a["y"] - 760 + 10))
+                    continue
+                m = by_char[mk]
+                if mk in BELOW:
+                    at = anchor(b, "ogonek") if mk == "̨" else stack_bottom
+                    comps.append((m.name, at["x"], at["y"]))
+                else:
+                    dy = stack_top["y"] - XT
+                    comps.append((m.name, stack_top["x"], dy))
+                    stack_top = {"x": stack_top["x"], "y": dy + anchor(m, "top")["y"]}
+            inherited = [dict(a) for a in b.anchors if a["name"] != "caron"]
+            for a in inherited:
+                if a["name"] == "top":
+                    a.update(x=int(stack_top["x"]), y=int(stack_top["y"]))
+            g = SimpleNamespace(name=name, contours=[], components=comps, width=b.width, unicodes=[cp], anchors=inherited, mark=False, key=ch)
+        glyphs[name] = g
+        made.append(name)
+    return made
+
+
+def kern_groups(glyphs):
+    groups = {}
+    for g in glyphs.values():
+        base = g.components[0][0] if g.components and not g.contours and len(g.components) > 1 else g.name
+        groups.setdefault(base, []).append(g.name)
+    return {b: m for b, m in groups.items() if len(m) > 1}
+
+
+def write(glyphs, order):
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    writer = UFOWriter(OUT, formatVersion=3)
+    info = SimpleNamespace(
+        familyName="Eleko", styleName="Regular", styleMapFamilyName="Eleko", styleMapStyleName="regular",
+        versionMajor=VERSION[0], versionMinor=VERSION[1], unitsPerEm=1000,
+        ascender=ASC, descender=-190, capHeight=T, xHeight=XT, italicAngle=0,
+        copyright="Copyright 2026 The Eleko Project Authors (https://github.com/Zfinix/eleko)",
+        openTypeNameDesigner="Chiziaruhoma Ogbonda", openTypeNameDesignerURL="https://github.com/Zfinix",
+        openTypeNameManufacturer="Chiziaruhoma Ogbonda", openTypeNameManufacturerURL="https://github.com/Zfinix/eleko",
+        openTypeNameLicense="This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+        openTypeNameLicenseURL="https://openfontlicense.org",
+        openTypeOS2WeightClass=400, openTypeOS2WidthClass=5, openTypeOS2Type=[], openTypeOS2VendorID="NONE",
+        openTypeOS2Selection=[7], openTypeOS2TypoAscender=920, openTypeOS2TypoDescender=-280, openTypeOS2TypoLineGap=0,
+        openTypeHheaAscender=920, openTypeHheaDescender=-280, openTypeHheaLineGap=0,
+        postscriptUnderlinePosition=-150, postscriptUnderlineThickness=50,
+    )
+    writer.writeInfo(info)
+    gs = writer.getGlyphSet()
+    for name in order:
+        g = glyphs[name]
+
+        def draw(pen, g=g):
+            for c in g.contours:
+                pen.beginPath()
+                for seg in c:
+                    pen.addPoint(tuple(seg[1]), None)
+                    pen.addPoint(tuple(seg[2]), None)
+                    pen.addPoint(tuple(seg[3]), "curve", smooth=False)
+                pen.endPath()
+            for base, dx, dy in g.components:
+                pen.addComponent(base, (1, 0, 0, 1, int(round(float(dx))), int(round(float(dy)))))
+
+        gs.writeGlyph(name, SimpleNamespace(width=g.width, unicodes=g.unicodes, anchors=g.anchors), draw)
+    gs.writeContents()
+    writer.writeLib({"public.glyphOrder": order, "public.postscriptNames": {}})
+    writer.writeFeatures(features(glyphs))
+    groups = kern_groups(glyphs)
+    pairs = kern.kerning({n: glyphs[n] for n in order})
+    ufo_groups, kerning = {}, {}
+    for b, members in groups.items():
+        ufo_groups[f"public.kern1.{b}"] = members
+        ufo_groups[f"public.kern2.{b}"] = members
+    for (a, b), v in pairs.items():
+        left = f"public.kern1.{a}" if a in groups else a
+        right = f"public.kern2.{b}" if b in groups else b
+        kerning[(left, right)] = v
+    writer.writeGroups(ufo_groups)
+    writer.writeKerning(kerning)
+    print(f"{len(pairs)} kerning pairs")
+    writer.writeLayerContents()
+    writer.close()
+
+
+def features(glyphs):
+    return "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem latn CAT;\n\nfeature locl {\n  script latn;\n  language CAT;\n  sub l periodcentered' l by periodcentered.loclCAT;\n  sub L periodcentered' L by periodcentered.loclCAT.case;\n} locl;\n"
+
+
+def main():
+    glyphs = build_glyphs()
+    add_anchors(glyphs)
+    made = compose(glyphs)
+    first = [".notdef", "space"]
+    glyphs["space"] = SimpleNamespace(name="space", contours=[], components=[], width=240, unicodes=[32], anchors=[], mark=False, key=" ")
+    order = first + [n for n in glyphs if n not in first]
+    write(glyphs, order)
+    print(f"{len(order)} glyphs, {len(made)} composites -> {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

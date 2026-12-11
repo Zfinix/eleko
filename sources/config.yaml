@@ -1,0 +1,7 @@
+sources:
+  - Eleko-Regular.ufo
+familyName: Eleko
+buildVariable: false
+buildOTF: false
+buildWebfont: false
+outputDir: ../fonts

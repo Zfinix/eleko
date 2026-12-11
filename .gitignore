@@ -6,3 +6,4 @@ preview/
 presentation/renders/
 presentation/slides/
 presentation/*.png
+.venv-gf/

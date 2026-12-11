@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="caroncomb.alt" format="2">
+  <anchor x="0" y="455" name="_top"/>
+  <anchor x="0" y="838" name="top"/>
+  <outline>
+    <contour>
+      <point x="78" y="785"/>
+      <point x="58" y="808"/>
+      <point x="33" y="808" type="curve"/>
+      <point x="7" y="808"/>
+      <point x="-18" y="789"/>
+      <point x="-18" y="763" type="curve"/>
+      <point x="-18" y="745"/>
+      <point x="-7" y="721"/>
+      <point x="-7" y="701" type="curve"/>
+      <point x="-7" y="676"/>
+      <point x="-7" y="651"/>
+      <point x="-16" y="628" type="curve"/>
+      <point x="-20" y="620"/>
+      <point x="-26" y="611"/>
+      <point x="-27" y="603" type="curve"/>
+      <point x="-29" y="594"/>
+      <point x="-23" y="585"/>
+      <point x="-13" y="583" type="curve"/>
+      <point x="5" y="579"/>
+      <point x="14" y="607"/>
+      <point x="22" y="619" type="curve"/>
+      <point x="46" y="657"/>
+      <point x="64" y="695"/>
+      <point x="74" y="739" type="curve"/>
+      <point x="75" y="746"/>
+      <point x="78" y="753"/>
+      <point x="78" y="760" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

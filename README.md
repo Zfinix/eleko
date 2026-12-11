@@ -1,49 +1,55 @@
-# Akwa Display
+# Eleko
 
-Akwa is a display typeface drawn from Nsibidi marks and adire cloth. Akwa means cloth in Igbo.
+Eleko is a display typeface drawn from the marks people have written on cloth, walls and skin across southern Nigeria. The name comes from adire eleko, the Yoruba method of painting cassava starch onto cloth by hand before it goes into the indigo dye.
 
-Every letter is one brush stroke that swells on the turn and thins on the run. Curls end in the same spiral, and round counters keep a single seed dot, like the centre of an oniko ring.
+Every letter is one brush stroke that swells on the turn and thins on the run. Curls end in the same spiral, round counters keep a single seed dot, and crossbars run a little past where they should stop.
 
-![Akwa cover](site/present/img/s-cover.jpg)
-![Hanging tags set in Akwa](site/present/img/tags.jpg)
-![The full character set](site/present/img/s-glyphs.jpg)
-![Indigo cloth printed with Akwa](site/present/img/cloth.jpg)
+![Eleko cover](site/present/img/s-cover.jpg)
+![Hanging tags set in Eleko](site/present/img/tags.jpg)
+![The Eleko character set](site/present/img/s-glyphs.jpg)
+![Indigo cloth printed with Eleko](site/present/img/cloth.jpg)
 
-## Character set
+## Coverage
 
-77 glyphs in one weight: A to Z, a to z, 0 to 9, `& @ ! ? . , : ; ' ’ " - ( ) /`.
+One style, Regular, with 341 glyphs:
 
-Best from 48px up. Nigerian diacritics (ẹ ọ ṣ ụ ị ń) and kerning are not drawn yet.
+- Google Fonts Latin Core
+- Yoruba and Igbo dot-below letters (Ẹ ẹ Ọ ọ Ṣ ṣ Ị ị Ụ ụ) and Ṅ ṅ Ǹ ǹ Ḿ ḿ
+- Mark positioning, so tone marks stack on dot-below letters: ẹ́ ọ̀ ụ́
+- Kerning for capitals, lowercase and punctuation
 
-## Build the font
+Eleko is made for headlines, signs and packaging, and works best from 48px up.
+
+## Building
+
+The true sources are the brush drawings in `scripts/draw.py`. The build turns them into a UFO in `sources/`, then compiles the TTF in `fonts/ttf/`.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/draw.py
-.venv/bin/python scripts/build.py
-cp build/AkwaDisplay-Bold.otf site/fonts/
+make build
 ```
 
-`scripts/draw.py` sweeps a tapered brush along each letter's centreline and unions the strokes with skia-pathops. `scripts/build.py` turns the outlines into a CFF OpenType font with fontTools.
+- `scripts/draw.py` sweeps a tapered brush along each letter's centreline and unions the strokes with skia-pathops
+- `scripts/fit.py` fits clean cubic curves to the swept outlines
+- `scripts/kern.py` measures letter profiles and writes kerning
+- `scripts/ufo.py` writes `sources/Eleko-Regular.ufo` with anchors, accented composites and kerning groups
+- `scripts/compile.py` builds `fonts/ttf/Eleko-Regular.ttf` from the UFO
+
+The UFO also builds with the Google Fonts toolchain: `make gftools` runs `gftools builder sources/config.yaml`. Check the result with `make test`, which runs Fontspector with the googlefonts profile.
 
 ## Pages
 
 Serve `site/` with any static server, for example `python3 -m http.server 8778 -d site`.
 
 - `demo.html`: type tester, size waterfall and glyph inspector
-- `specimen.html`: adire specimen with eleko, oniko and alabere patterns
-- `present/`: the brand presentation
+- `specimen.html`: adire specimen
+- `accents.html` and `kern.html`: accent and kerning checks
+- `present/`: the brand presentation, rendered with Blender from `presentation/render.py`
 
-## Presentation renders
+## License
 
-The six 3D scenes are rendered headless with Blender 5.1. The printed artwork comes from `site/present/art.html`, captured at 3x into `presentation/art/`.
-
-```sh
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P presentation/render.py -- tags final
-```
-
-Scenes: `tags`, `boxes`, `tape`, `flatlay`, `posters`, `cloth`. Renders land in `presentation/renders/`.
+Eleko is licensed under the SIL Open Font License, Version 1.1. See [OFL.txt](OFL.txt). The FAQ is at https://openfontlicense.org.
 
 ## Author
 

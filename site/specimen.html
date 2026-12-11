@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akwa Display</title>
+<title>Eleko</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&display=block">
 <style>
-  @font-face { font-family: "Akwa"; src: url("fonts/AkwaDisplay-Bold.otf?v=11"); font-display: block; }
+  @font-face { font-family: "Eleko"; src: url("fonts/Eleko-Regular.ttf?v=20") format("truetype"); font-display: block; }
   :root {
     --indigo: #1f2a66; --deep: #131a44; --soft: #33428c; --starch: #f2e9d4; --paper: #faf5ea;
     --osun: #b5452b; --ochre: #dba23a; --ink: #151a33;
-    --akwa: "Akwa", serif; --text: "DM Sans", system-ui, sans-serif;
+    --eleko: "Eleko", serif; --text: "DM Sans", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-font-smoothing: antialiased; }
   body { background: var(--paper); color: var(--ink); font-family: var(--text); }
   svg.defs { position: absolute; width: 0; height: 0; }
-  .akwa { font-family: var(--akwa); line-height: .92; letter-spacing: .01em; }
+  .eleko { font-family: var(--eleko); line-height: .92; letter-spacing: .01em; }
   .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
 
   .hero { position: relative; background: var(--indigo); color: var(--starch); overflow: hidden; }
@@ -30,7 +30,7 @@
   .hero-sub { text-align: center; font-size: 20px; font-weight: 500; }
 
   .alpha { padding: 120px 0 110px; }
-  .alpha p.akwa { font-size: clamp(64px, 9.4vw, 138px); color: var(--indigo); }
+  .alpha p.eleko { font-size: clamp(64px, 9.4vw, 138px); color: var(--indigo); }
   .stitch { height: 18px; margin: 56px 0; }
   .caption { display: flex; justify-content: space-between; gap: 24px; font-size: 15px; color: #6b6656; flex-wrap: wrap; }
 
@@ -51,17 +51,17 @@
   .glyph { position: relative; aspect-ratio: 1; border-radius: 32px; background: var(--paper); display: grid; place-items: center; overflow: hidden; }
   .glyph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .glyph span { position: relative; font-size: clamp(260px, 34vw, 520px); color: var(--indigo); line-height: 1; padding-top: .08em; }
-  .notes h2 { font-family: var(--akwa); font-size: clamp(48px, 5.4vw, 80px); color: var(--osun); line-height: .95; margin-bottom: 40px; }
+  .notes h2 { font-family: var(--eleko); font-size: clamp(48px, 5.4vw, 80px); color: var(--osun); line-height: .95; margin-bottom: 40px; }
   .note { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: center; padding: 22px 0; border-top: 1.5px solid #ddd2b8; }
   .note:last-child { border-bottom: 1.5px solid #ddd2b8; }
-  .note b { font-family: var(--akwa); font-weight: 400; font-size: 64px; color: var(--indigo); line-height: 1; text-align: center; }
+  .note b { font-family: var(--eleko); font-weight: 400; font-size: 64px; color: var(--indigo); line-height: 1; text-align: center; }
   .note h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
   .note p { font-size: 16px; line-height: 1.5; color: #5d5848; max-width: 34em; }
 
   .wave { position: relative; background: var(--deep); overflow: hidden; }
   .wave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .wave-in { position: relative; min-height: 720px; display: grid; place-items: center; padding: 80px 40px; }
-  .wave .akwa { font-size: clamp(72px, 9vw, 140px); color: var(--starch); text-align: center; -webkit-text-stroke: .13em var(--deep); paint-order: stroke fill; }
+  .wave .eleko { font-size: clamp(72px, 9vw, 140px); color: var(--starch); text-align: center; -webkit-text-stroke: .13em var(--deep); paint-order: stroke fill; }
 
   .sizes { padding: 120px 0; }
   .sizes .row { display: grid; grid-template-columns: 90px 1fr; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1.5px solid #e6dcc4; color: var(--indigo); overflow: hidden; }
@@ -70,7 +70,7 @@
 
   footer { background: var(--indigo); color: var(--starch); }
   footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 56px; padding-bottom: 40px; flex-wrap: wrap; }
-  footer .akwa { font-size: 96px; }
+  footer .eleko { font-size: 96px; }
   footer p { font-size: 15px; line-height: 1.6; color: #c9c4e0; text-align: right; }
 
   @media (max-width: 900px) {
@@ -120,17 +120,17 @@
 <section class="hero">
   <svg class="pat" style="color: var(--soft)"><rect width="100%" height="100%" fill="url(#eleko)" filter="url(#dye)"/></svg>
   <div class="hero-in">
-    <div class="bar"><span>Akwa Display</span><span>2026</span></div>
-    <div class="hero-word"><span class="akwa">AKWA</span></div>
+    <div class="bar"><span>Eleko</span><span>2026</span></div>
+    <div class="hero-word"><span class="eleko">ELEKO</span></div>
     <p class="hero-sub">a display typeface drawn from Nsibidi marks and adire cloth</p>
   </div>
 </section>
 
 <section class="alpha">
   <div class="wrap">
-    <p class="akwa">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklm<br>nopqrstuvwxyz<br>0123456789&amp;@?!</p>
+    <p class="eleko">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklm<br>nopqrstuvwxyz<br>0123456789&amp;@?!</p>
     <svg class="stitch" width="100%" style="color: var(--osun)"><rect width="100%" height="100%" fill="url(#alabere)"/></svg>
-    <div class="caption"><span>Akwa means cloth in Igbo. Every letter is painted with one brush.</span><span>Capitals, lowercase, figures and punctuation · Bold</span></div>
+    <div class="caption"><span>Eleko is adire painted by hand. Every letter is one brush stroke.</span><span>Capitals, lowercase, figures, accents and punctuation</span></div>
   </div>
 </section>
 
@@ -138,19 +138,19 @@
   <div class="cloth c-indigo">
     <svg class="pat" style="color: var(--soft)"><rect width="100%" height="100%" fill="url(#oniko)" filter="url(#dye)"/></svg>
     <small><span>Oniko</span><span>tied rings</span></small>
-    <p class="akwa word"><span>ADIRE</span></p>
+    <p class="eleko word"><span>ADIRE</span></p>
     <small><span>Abeokuta</span><span>01</span></small>
   </div>
   <div class="cloth c-osun">
     <svg class="pat" style="color: #c9603f"><rect width="100%" height="100%" fill="url(#spiral)" filter="url(#dye)"/></svg>
     <small><span>Ukara</span><span>painted marks</span></small>
-    <p class="akwa word"><span>UKARA</span></p>
+    <p class="eleko word"><span>UKARA</span></p>
     <small><span>Cross River</span><span>02</span></small>
   </div>
   <div class="cloth c-ochre">
     <svg class="pat" style="color: #cb9431"><rect width="100%" height="100%" fill="url(#alabere)" filter="url(#dye)"/></svg>
     <small><span>Alabere</span><span>stitched lines</span></small>
-    <p class="akwa word"><span>ULI</span></p>
+    <p class="eleko word"><span>ULI</span></p>
     <small><span>Igboland</span><span>03</span></small>
   </div>
 </section>
@@ -159,36 +159,36 @@
   <div class="wrap marks-grid">
     <div class="glyph">
       <svg style="color: #e2d6ba"><rect width="100%" height="100%" fill="url(#dots)"/></svg>
-      <span class="akwa">C</span>
+      <span class="eleko">C</span>
     </div>
     <div class="notes">
       <h2>FOUR MARKS</h2>
-      <div class="note"><b class="akwa">C</b><div><h3>The spiral</h3><p>Terminals wind inward and thin out as the brush lifts.</p></div></div>
-      <div class="note"><b class="akwa">O</b><div><h3>The dot</h3><p>A seed sits inside the round letters, as it does in Nsibidi.</p></div></div>
-      <div class="note"><b class="akwa">A</b><div><h3>The crossing</h3><p>Bars run past the stems instead of stopping at them.</p></div></div>
-      <div class="note"><b class="akwa">S</b><div><h3>The brush</h3><p>Strokes swell and taper by direction, never one even line.</p></div></div>
+      <div class="note"><b class="eleko">C</b><div><h3>The spiral</h3><p>Terminals wind inward and thin out as the brush lifts.</p></div></div>
+      <div class="note"><b class="eleko">O</b><div><h3>The dot</h3><p>A seed sits inside the round letters, as it does in Nsibidi.</p></div></div>
+      <div class="note"><b class="eleko">A</b><div><h3>The crossing</h3><p>Bars run past the stems instead of stopping at them.</p></div></div>
+      <div class="note"><b class="eleko">S</b><div><h3>The brush</h3><p>Strokes swell and taper by direction, never one even line.</p></div></div>
     </div>
   </div>
 </section>
 
 <section class="wave">
   <svg id="waves" preserveAspectRatio="none"></svg>
-  <div class="wave-in"><p class="akwa">MARKS THAT<br>CARRY MEANING</p></div>
+  <div class="wave-in"><p class="eleko">MARKS THAT<br>CARRY MEANING</p></div>
 </section>
 
 <section class="sizes">
   <div class="wrap">
-    <div class="row"><span>200</span><span class="akwa" style="font-size:200px">Igwebuike</span></div>
-    <div class="row"><span>120</span><span class="akwa" style="font-size:120px">Calabar, Enugu, Ikom.</span></div>
-    <div class="row"><span>72</span><span class="akwa" style="font-size:72px">The cloth remembers the hand.</span></div>
-    <div class="row"><span>40</span><span class="akwa" style="font-size:40px">Indigo, camwood, starch, thread and 12 yards of cassava paste.</span></div>
+    <div class="row"><span>200</span><span class="eleko" style="font-size:200px">Igwebuike</span></div>
+    <div class="row"><span>120</span><span class="eleko" style="font-size:120px">Calabar, Enugu, Ikom.</span></div>
+    <div class="row"><span>72</span><span class="eleko" style="font-size:72px">The cloth remembers the hand.</span></div>
+    <div class="row"><span>40</span><span class="eleko" style="font-size:40px">Indigo, camwood, starch, thread and 12 yards of cassava paste.</span></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span class="akwa">AKWA</span>
-    <p>Akwa Display Bold, version 0.2<br>Chiziaruhoma Ogbonda, 2026</p>
+    <span class="eleko">ELEKO</span>
+    <p>Eleko Regular, version 1.000<br>Chiziaruhoma Ogbonda, 2026</p>
   </div>
 </footer>
 

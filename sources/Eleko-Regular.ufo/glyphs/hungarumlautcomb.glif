@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hungarumlautcomb" format="2">
+  <unicode hex="030B"/>
+  <anchor x="0" y="455" name="_top"/>
+  <anchor x="0" y="733" name="top"/>
+  <outline>
+    <contour>
+      <point x="-19" y="703"/>
+      <point x="-35" y="678"/>
+      <point x="-47" y="667" type="curve"/>
+      <point x="-75" y="641"/>
+      <point x="-105" y="615"/>
+      <point x="-132" y="587" type="curve"/>
+      <point x="-144" y="575"/>
+      <point x="-159" y="564"/>
+      <point x="-161" y="546" type="curve"/>
+      <point x="-163" y="527"/>
+      <point x="-149" y="510"/>
+      <point x="-130" y="508" type="curve"/>
+      <point x="-106" y="505"/>
+      <point x="-96" y="524"/>
+      <point x="-87" y="542" type="curve"/>
+      <point x="-67" y="577"/>
+      <point x="-48" y="613"/>
+      <point x="-24" y="645" type="curve"/>
+      <point x="-14" y="659"/>
+      <point x="13" y="677"/>
+      <point x="-1" y="694" type="curve"/>
+    </contour>
+    <contour>
+      <point x="141" y="703"/>
+      <point x="125" y="678"/>
+      <point x="113" y="667" type="curve"/>
+      <point x="85" y="641"/>
+      <point x="55" y="615"/>
+      <point x="28" y="587" type="curve"/>
+      <point x="16" y="575"/>
+      <point x="1" y="564"/>
+      <point x="-1" y="546" type="curve"/>
+      <point x="-3" y="527"/>
+      <point x="11" y="510"/>
+      <point x="30" y="508" type="curve"/>
+      <point x="54" y="505"/>
+      <point x="64" y="524"/>
+      <point x="73" y="542" type="curve"/>
+      <point x="93" y="577"/>
+      <point x="112" y="613"/>
+      <point x="136" y="645" type="curve"/>
+      <point x="146" y="659"/>
+      <point x="173" y="677"/>
+      <point x="159" y="694" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

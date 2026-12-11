@@ -186,6 +186,26 @@ class Mark:
     def __init__(self):
         self.strokes = []
         self.dots = []
+        self.post = None
+
+    def mark(self):
+        return len(self.strokes), len(self.dots)
+
+    def copy(self, since, dx=0, dy=0):
+        n0, d0 = since
+        for s in list(self.strokes[n0:]):
+            c = Stroke(0, 0, s.start, s.end, s.soft, s.scale)
+            c.pts = [(x + dx, y + dy) for x, y in s.pts]
+            c.head, c.tail = s.head, s.tail
+            self.strokes.append(c)
+        for x, y, r in list(self.dots[d0:]):
+            self.dots.append((x + dx, y + dy, r))
+
+    def shift(self, since, dx=0, dy=0):
+        n0, d0 = since
+        for s in self.strokes[n0:]:
+            s.pts = [(x + dx, y + dy) for x, y in s.pts]
+        self.dots[d0:] = [(x + dx, y + dy, r) for x, y, r in self.dots[d0:]]
 
     def stroke(self, *a, **k):
         s = Stroke(*a, **k)
@@ -663,6 +683,545 @@ def _period(m):
     m.dot(0, 46, 46)
 
 
+MT = XT + 88
+CAP = T - XT
+
+
+def lift(m, fn, dy):
+    since = m.mark()
+    fn(m)
+    m.shift(since, 0, dy)
+
+
+@glyph("\u0301", None, None)
+def _acutecomb(m):
+    m.stroke(-46, MT, start=0.9, end=0.35).c(-10, MT + 50, 30, MT + 100, 70, MT + 140)
+
+
+@glyph("\u0300", None, None)
+def _gravecomb(m):
+    m.stroke(46, MT, start=0.9, end=0.35).c(10, MT + 50, -30, MT + 100, -70, MT + 140)
+
+
+@glyph("\u0302", None, None)
+def _circumflexcomb(m):
+    m.stroke(-120, MT, start=0.5, end=0.5, soft=14).c(-80, MT + 50, -30, MT + 110, 0, MT + 130).c(30, MT + 110, 80, MT + 50, 120, MT)
+
+
+@glyph("\u030C", None, None)
+def _caroncomb(m):
+    m.stroke(-120, MT + 130, start=0.5, end=0.5, soft=14).c(-80, MT + 80, -30, MT + 20, 0, MT).c(30, MT + 20, 80, MT + 80, 120, MT + 130)
+
+
+@glyph("\u0303", None, None)
+def _tildecomb(m):
+    m.stroke(-140, MT + 30, start=0.5, end=0.5).c(-100, MT + 120, -40, MT + 110, 0, MT + 70).c(40, MT + 30, 100, MT + 20, 140, MT + 110)
+
+
+@glyph("\u0304", None, None)
+def _macroncomb(m):
+    m.stroke(-130, MT + 60, start=0.5, end=0.5).c(-40, MT + 84, 40, MT + 44, 130, MT + 66)
+
+
+@glyph("\u0306", None, None)
+def _brevecomb(m):
+    m.arc(0, MT + 130, 115, 110, 190, 350, start=0.5, end=0.5)
+
+
+@glyph("\u0307", None, None)
+def _dotaccentcomb(m):
+    m.dot(0, MT + 60, 46)
+
+
+@glyph("\u0308", None, None)
+def _dieresiscomb(m):
+    m.dot(-90, MT + 60, 44)
+    m.dot(90, MT + 60, 44)
+
+
+@glyph("\u030A", None, None)
+def _ringcomb(m):
+    m.arc(0, MT + 75, 64, 64, 100, 492, start=0.5, end=0.3, scale=0.7)
+
+
+@glyph("\u030B", None, None)
+def _hungarumlautcomb(m):
+    for dx in (-80, 80):
+        m.stroke(dx - 46, MT, start=0.9, end=0.35).c(dx - 10, MT + 50, dx + 30, MT + 100, dx + 70, MT + 140)
+
+
+@glyph("\u0326", None, None)
+def _commaaccentcomb(m):
+    m.dot(0, -90, 40)
+    m.stroke(26, -90, start=0.9, end=0.35, scale=0.85).c(30, -140, 6, -190, -44, -230)
+
+
+@glyph("\u0327", None, None)
+def _cedillacomb(m):
+    m.stroke(0, 40, start=0.8, end=0.6, scale=0.8).c(4, -10, 0, -40, 10, -70).c(80, -80, 110, -150, 60, -190).curl(30, 380, -1)
+
+
+@glyph("\u0328", None, None)
+def _ogonekcomb(m):
+    m.stroke(0, 40, start=0.8, end=0.6, scale=0.8).c(-70, -20, -90, -120, -20, -160).curl(32, 380, 1)
+
+
+@glyph("\u0312", None, None)
+def _commaturnedabovecomb(m):
+    m.dot(0, MT + 110, 40)
+    m.stroke(-26, MT + 110, start=0.9, end=0.35, scale=0.85).c(-30, MT + 60, -10, MT + 20, 30, MT - 10)
+
+
+@glyph("\u0323", None, None)
+def _dotbelowcomb(m):
+    m.dot(0, -110, 46)
+
+
+@glyph("caroncomb.alt", None, None)
+def _caroncomb_alt(m):
+    m.stroke(30, 760, start=0.9, end=0.35).c(34, 700, 20, 650, -10, 600)
+
+
+@glyph("\u0131", 60, 60)
+def _dotlessi(m):
+    m.stroke(0, XT, start=0.7, end=0.7).c(10, 320, -10, 180, 0, B)
+
+
+@glyph("\u0237", 10, 60)
+def _dotlessj(m):
+    m.stroke(200, XT, start=0.7, end=0.4).c(196, 250, 206, 20, 196, -80).arc(90, -80, 106, 100, 0, -170).curl(52, 420, -1)
+
+
+def hbar(m, x0, x1, y):
+    m.stroke(x0, y, start=0.5, end=0.5).c(x0 + (x1 - x0) * 0.35, y + 16, x0 + (x1 - x0) * 0.65, y - 16, x1, y + 4)
+
+
+@glyph("\u00D0", 40, 45)
+def _Eth(m):
+    _D(m)
+    hbar(m, -70, 170, 350)
+
+
+@glyph("\u0110", 40, 45)
+def _Dcroat(m):
+    _Eth(m)
+
+
+@glyph("\u0111", 40, 10)
+def _dcroat(m):
+    _d(m)
+    hbar(m, 230, 470, 620)
+
+
+@glyph("\u0126", 50, 50)
+def _Hbar(m):
+    _H(m)
+    hbar(m, -60, 530, 545)
+
+
+@glyph("\u0127", 30, 20)
+def _hbar(m):
+    _h(m)
+    hbar(m, -80, 170, 600)
+
+
+@glyph("\u0141", 40, 30)
+def _Lslash(m):
+    _L(m)
+    m.stroke(-60, 260, start=0.5, end=0.5).c(0, 300, 80, 360, 160, 420)
+
+
+@glyph("\u0142", 40, 20)
+def _lslash(m):
+    _l(m)
+    m.stroke(-90, 300, start=0.5, end=0.5).c(-30, 340, 40, 390, 100, 440)
+
+
+@glyph("\u00D8", 45, 45)
+def _Oslash(m):
+    _O(m)
+    m.stroke(-20, -30, start=0.5, end=0.5).c(200, 250, 400, 450, 620, 730)
+
+
+@glyph("\u00F8", 40, 40)
+def _oslash(m):
+    _o(m)
+    m.stroke(-20, -20, start=0.5, end=0.5).c(140, 160, 280, 360, 420, 530)
+
+
+@glyph("\u00DE", 70, 40)
+def _Thorn(m):
+    stem(m, 0, start=0.6, end=0.9)
+    m.stroke(0, 530, start=0.9, end=0.6).to(170, 530).arc(170, 380, 190, 150, 90, -90).to(30, 230)
+
+
+@glyph("\u00FE", 60, 40)
+def _thorn(m):
+    m.stroke(0, ASC, start=0.6, end=0.4).curl_start(58, 420, 1).c(-8, 400, -8, 0, 0, DESC)
+    m.arc(205, XM, 190, 205, 160, -165, start=0.6, end=0.6)
+
+
+@glyph("\u00F0", 40, 40)
+def _eth(m):
+    m.arc(195, 230, 185, 200, 60, 420, start=0.6, end=0.6)
+    m.stroke(330, 380, start=0.6, end=0.4).c(320, 520, 250, 620, 120, 700)
+    m.stroke(110, 560, start=0.45, end=0.45).c(200, 610, 290, 640, 380, 700)
+
+
+@glyph("\u00DF", 60, 40)
+def _germandbls(m):
+    m.stroke(0, B, start=0.7, end=0.6).c(-8, 300, -10, 560, 40, 640).c(100, 740, 330, 730, 330, 590).c(330, 480, 200, 450, 170, 420).c(380, 400, 420, 300, 410, 220).c(400, 80, 260, 30, 150, 70)
+
+
+@glyph("\u1E9E", 70, 40)
+def _Germandbls(m):
+    m.stroke(0, B, start=0.7, end=0.6).c(-8, 300, -10, 520, 40, 600).c(110, 700, 380, 700, 470, T).c(330, 500, 250, 420, 210, 400).c(440, 400, 500, 300, 490, 210).c(480, 70, 330, 20, 200, 70)
+
+
+@glyph("\u00C6", 40, 40)
+def _AE(m):
+    m.stroke(20, B, start=0.5, end=0.5, soft=22).c(80, 260, 200, 520, 330, T)
+    m.stroke(330, T, start=0.9, end=0.5).c(450, T + 16, 560, T - 16, 680, T + 6).curl(46, 400, 1)
+    m.stroke(330, T, start=0.9, end=0.5, soft=18).c(320, 450, 340, 250, 340, B).c(450, B - 14, 560, B + 18, 680, B).curl(46, 400, 1)
+    m.stroke(350, 360, start=0.8, end=0.5).c(430, 376, 520, 344, 600, 362)
+    m.stroke(100, 230, start=0.45, end=0.5).c(180, 250, 260, 214, 330, 236)
+
+
+@glyph("\u00E6", 40, 40)
+def _ae(m):
+    _a(m)
+    since = m.mark()
+    _e(m)
+    m.shift(since, 330, 0)
+
+
+@glyph("\u0152", 45, 40)
+def _OE(m):
+    m.arc(300, M, 290, 306, 75, 285, start=0.55, end=0.55)
+    m.stroke(380, T + 6, start=0.6, end=0.6, soft=18).c(370, 450, 390, 250, 380, B - 4)
+    m.stroke(380, T + 6, start=0.9, end=0.5).c(480, T + 20, 580, T - 16, 690, T + 6).curl(46, 400, 1)
+    m.stroke(380, B - 4, start=0.9, end=0.5).c(480, B - 18, 580, B + 18, 690, B).curl(46, 400, 1)
+    m.stroke(400, M, start=0.8, end=0.5).c(470, M + 16, 560, M - 16, 640, M + 2)
+
+
+@glyph("\u0153", 40, 40)
+def _oe(m):
+    m.arc(200, XM, 200, 212, 100, 492, start=0.55, end=0.3)
+    since = m.mark()
+    _e(m)
+    m.shift(since, 370, 0)
+
+
+@glyph("\u00AA", 40, 40)
+def _ordfeminine(m):
+    _a(m)
+    m.post = (0.56, 0, 0, 0.56, 0, 390)
+
+
+@glyph("\u00BA", 40, 40)
+def _ordmasculine(m):
+    m.arc(200, XM, 200, 212, 100, 492, start=0.55, end=0.3)
+    m.post = (0.56, 0, 0, 0.56, 0, 390)
+
+
+@glyph("$", 40, 40)
+def _dollar(m):
+    m.stroke(360, 540, start=0.5, end=0.5).arc(200, 480, 170, 128, 12, 270).arc(214, 214, 196, 138, 90, -190).curl_start(44, 400, 1).curl(44, 400, -1)
+    m.stroke(206, T + 70, start=0.4, end=0.4).c(200, 450, 212, 200, 206, -60)
+
+
+@glyph("%", 30, 30)
+def _percent(m):
+    m.arc(120, 520, 110, 130, 100, 470, start=0.5, end=0.5, scale=0.75)
+    m.arc(520, 180, 110, 130, 100, 470, start=0.5, end=0.5, scale=0.75)
+    m.stroke(40, B, start=0.5, end=0.5).c(200, 250, 420, 480, 600, T)
+
+
+@glyph("+", 40, 40)
+def _plus(m):
+    m.stroke(0, 300, start=0.6, end=0.5).c(110, 320, 230, 284, 340, 304)
+    m.stroke(170, 140, start=0.6, end=0.5).c(164, 250, 178, 360, 170, 470)
+
+
+@glyph("\u2212", 40, 40)
+def _minus(m):
+    m.stroke(0, 300, start=0.6, end=0.5).c(110, 320, 230, 284, 340, 304)
+
+
+@glyph("=", 40, 40)
+def _equal(m):
+    m.stroke(0, 390, start=0.6, end=0.5).c(110, 410, 230, 374, 340, 394)
+    m.stroke(0, 210, start=0.6, end=0.5).c(110, 230, 230, 194, 340, 214)
+
+
+@glyph("<", 40, 40)
+def _less(m):
+    m.stroke(330, 510, start=0.5, end=0.6, soft=14).c(230, 430, 110, 350, 0, 310).c(110, 270, 230, 190, 330, 100)
+
+
+@glyph(">", 40, 40)
+def _greater(m):
+    m.stroke(0, 510, start=0.5, end=0.6, soft=14).c(100, 430, 220, 350, 330, 310).c(220, 270, 100, 190, 0, 100)
+
+
+@glyph("\u00D7", 40, 40)
+def _multiply(m):
+    m.stroke(0, 470, start=0.5, end=0.5).c(110, 360, 200, 250, 300, 140)
+    m.stroke(0, 140, start=0.5, end=0.5).c(110, 250, 200, 360, 300, 470)
+
+
+@glyph("\u00F7", 40, 40)
+def _divide(m):
+    m.stroke(0, 300, start=0.6, end=0.5).c(110, 320, 230, 284, 340, 304)
+    m.dot(170, 470, 42)
+    m.dot(170, 136, 42)
+
+
+@glyph("^", 40, 40)
+def _asciicircum(m):
+    m.stroke(0, 360, start=0.5, end=0.5, soft=14).c(60, 460, 120, 560, 160, T).c(200, 560, 260, 460, 320, 360)
+
+
+@glyph("~", 40, 40)
+def _asciitilde(m):
+    m.stroke(0, 270, start=0.5, end=0.5).c(50, 380, 120, 370, 170, 320).c(220, 270, 290, 260, 340, 360)
+
+
+@glyph("|", 70, 70)
+def _bar(m):
+    m.stroke(0, -150, start=0.6, end=0.6).c(10, 150, -10, 450, 0, T + 110)
+
+
+@glyph("_", 10, 10)
+def _underscore(m):
+    m.stroke(0, -90, start=0.6, end=0.6).c(150, -70, 300, -110, 450, -86)
+
+
+@glyph("\\", 20, 20)
+def _backslash(m):
+    m.stroke(0, T + 70, start=0.5, end=0.5).c(110, 450, 220, 200, 330, -90)
+
+
+@glyph("#", 30, 30)
+def _numbersign(m):
+    m.stroke(130, B - 20, start=0.5, end=0.5).c(150, 250, 180, 450, 200, T)
+    m.stroke(320, B - 20, start=0.5, end=0.5).c(340, 250, 370, 450, 390, T)
+    m.stroke(20, 430, start=0.5, end=0.5).c(170, 450, 330, 414, 480, 434)
+    m.stroke(0, 250, start=0.5, end=0.5).c(150, 270, 310, 234, 460, 254)
+
+
+@glyph("*", 30, 30)
+def _asterisk(m):
+    cx, cy, r = 200, 500, 200
+    for a in (90, 210, 330):
+        x, y = cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))
+        m.stroke(cx, cy, start=0.9, end=0.4).to(x, y)
+    m.dot(cx, cy, 44)
+
+
+@glyph("[", 70, 20)
+def _bracketleft(m):
+    m.stroke(180, T + 90, start=0.6, end=0.6, soft=12).to(10, T + 90).c(0, 400, 0, 100, 10, -110).to(180, -110)
+
+
+@glyph("]", 20, 70)
+def _bracketright(m):
+    m.stroke(0, T + 90, start=0.6, end=0.6, soft=12).to(170, T + 90).c(180, 400, 180, 100, 170, -110).to(0, -110)
+
+
+@glyph("{", 50, 30)
+def _braceleft(m):
+    m.stroke(240, T + 90, start=0.5, end=0.9, soft=20).c(130, T + 80, 120, 560, 120, 430).c(120, 340, 90, 280, 0, 270)
+    m.stroke(0, 270, start=0.9, end=0.5, soft=20).c(90, 260, 120, 200, 120, 110).c(120, -20, 130, -100, 240, -110)
+
+
+@glyph("}", 30, 50)
+def _braceright(m):
+    m.stroke(0, T + 90, start=0.5, end=0.9, soft=20).c(110, T + 80, 120, 560, 120, 430).c(120, 340, 150, 280, 240, 270)
+    m.stroke(240, 270, start=0.9, end=0.5, soft=20).c(150, 260, 120, 200, 120, 110).c(120, -20, 110, -100, 0, -110)
+
+
+@glyph("\u00A1", 50, 50)
+def _exclamdown(m):
+    _exclam(m)
+    m.post = (-1, 0, 0, -1, 92, XT + 46)
+
+
+@glyph("\u00BF", 40, 30)
+def _questiondown(m):
+    _question(m)
+    m.post = (-1, 0, 0, -1, 340, XT + 46)
+
+
+@glyph("\u00B7", 40, 40)
+def _periodcentered(m):
+    m.dot(0, 300, 46)
+
+
+@glyph("periodcentered.loclCAT", 20, 20)
+def _periodcentered_cat(m):
+    m.dot(0, 300, 46)
+
+
+@glyph("periodcentered.loclCAT.case", 20, 20)
+def _periodcentered_cat_case(m):
+    m.dot(0, 370, 46)
+
+
+@glyph("\u2022", 50, 50)
+def _bullet(m):
+    m.dot(0, 300, 80)
+
+
+@glyph("\u2026", 40, 40)
+def _ellipsis(m):
+    for x in (0, 180, 360):
+        m.dot(x, 46, 46)
+
+
+@glyph("\u2013", 30, 30)
+def _endash(m):
+    m.stroke(0, 270, start=0.6, end=0.5).c(140, 292, 300, 250, 440, 274)
+
+
+@glyph("\u2014", 30, 30)
+def _emdash(m):
+    m.stroke(0, 270, start=0.6, end=0.5).c(300, 296, 600, 246, 900, 274)
+
+
+def quote(m, x, y):
+    m.dot(x + 46, y, 46)
+    m.stroke(x + 76, y, start=0.9, end=0.35).c(x + 80, y - 60, x + 50, y - 120, x - 10, y - 170)
+
+
+@glyph("\u2018", 40, 40)
+def _quoteleft(m):
+    quote(m, 0, T - 10)
+    m.post = (-1, 0, 0, -1, 92, 2 * T - 180)
+
+
+@glyph("\u201A", 40, 40)
+def _quotesinglbase(m):
+    quote(m, 0, 50)
+
+
+@glyph("\u201C", 40, 40)
+def _quotedblleft(m):
+    quote(m, 0, T - 10)
+    quote(m, 150, T - 10)
+    m.post = (-1, 0, 0, -1, 242, 2 * T - 180)
+
+
+@glyph("\u201D", 40, 40)
+def _quotedblright(m):
+    quote(m, 0, T - 10)
+    quote(m, 150, T - 10)
+
+
+@glyph("\u201E", 40, 40)
+def _quotedblbase(m):
+    quote(m, 0, 50)
+    quote(m, 150, 50)
+
+
+def chevron(m, x, flip):
+    a, b = (x + 150, x) if not flip else (x, x + 150)
+    m.stroke(a, 440, start=0.5, end=0.6, soft=12).c((a + b) / 2, 380, b + (20 if not flip else -20), 330, b, 290).c((a + b) / 2, 240, a, 190, a, 140)
+
+
+@glyph("\u2039", 40, 40)
+def _guilsinglleft(m):
+    chevron(m, 0, False)
+
+
+@glyph("\u203A", 40, 40)
+def _guilsinglright(m):
+    chevron(m, 0, True)
+
+
+@glyph("\u00AB", 40, 40)
+def _guillemetleft(m):
+    chevron(m, 0, False)
+    chevron(m, 170, False)
+
+
+@glyph("\u00BB", 40, 40)
+def _guillemetright(m):
+    chevron(m, 0, True)
+    chevron(m, 170, True)
+
+
+@glyph("\u00A2", 40, 30)
+def _cent(m):
+    _c(m)
+    m.stroke(200, -40, start=0.4, end=0.4).c(194, 200, 206, 400, 200, XT + 110)
+
+
+@glyph("\u00A3", 40, 30)
+def _sterling(m):
+    m.stroke(400, 520, start=0.5, end=0.6, soft=20).c(400, T + 30, 140, T + 30, 150, 500).c(160, 380, 220, 250, 160, 140).c(110, 70, 40, 60, 10, B).c(150, B - 16, 300, B + 20, 430, B).curl(52, 420, 1)
+    m.stroke(20, 330, start=0.5, end=0.5).c(110, 346, 230, 316, 320, 334)
+
+
+@glyph("\u00A5", 30, 30)
+def _yen(m):
+    _Y(m)
+    hbar(m, 100, 440, 260)
+    hbar(m, 100, 440, 150)
+
+
+@glyph("\u20AC", 30, 30)
+def _euro(m):
+    _C(m)
+    hbar(m, -40, 300, 400)
+    hbar(m, -40, 280, 270)
+
+
+@glyph("\u00A7", 40, 40)
+def _section(m):
+    m.stroke(320, 600, start=0.5, end=0.5).arc(180, 520, 150, 110, 15, 270).arc(190, 300, 160, 110, 90, -90).arc(190, 80, 160, 110, 90, -170).curl(44, 400, -1)
+    m.stroke(60, 410, start=0.5, end=0.5).arc(190, 300, 160, 110, 150, 270)
+
+
+@glyph("\u00B6", 40, 50)
+def _paragraph(m):
+    m.arc(170, 480, 160, 160, 90, 270, start=0.6, end=0.9)
+    m.stroke(170, 640, start=0.6, end=0.6).to(400, 640)
+    m.stroke(250, 640, start=0.8, end=0.6).c(244, 400, 256, 150, 250, -60)
+    m.stroke(400, 640, start=0.8, end=0.6).c(394, 400, 406, 150, 400, -60)
+
+
+@glyph("\u00A9", 40, 40)
+def _copyright(m):
+    m.arc(330, M, 320, 320, 100, 492, start=0.5, end=0.3, scale=0.6)
+    m.arc(340, M, 140, 160, -40, -320, start=0.5, end=0.6, scale=0.75)
+
+
+@glyph("\u00AE", 40, 40)
+def _registered(m):
+    m.arc(330, M, 320, 320, 100, 492, start=0.5, end=0.3, scale=0.6)
+    m.stroke(240, 180, start=0.7, end=0.7, scale=0.75).to(240, 520).to(340, 520).arc(340, 445, 90, 75, 90, -90).to(250, 370)
+    m.stroke(330, 370, start=0.7, end=0.5, scale=0.75).c(370, 320, 400, 240, 440, 180)
+
+
+@glyph("\u00B0", 40, 40)
+def _degree(m):
+    m.arc(110, 560, 100, 100, 100, 492, start=0.5, end=0.3, scale=0.7)
+
+
+@glyph(".notdef", 50, 50)
+def _notdef(m):
+    m.stroke(0, 0, start=1, end=1, soft=0, scale=0.5).to(0, T).to(400, T).to(400, 0).to(0, 0).to(0, 40)
+
+
+@glyph("\u2122", 30, 30)
+def _trademark(m):
+    m.stroke(0, T, start=0.6, end=0.6).c(80, T + 8, 160, T - 8, 240, T)
+    m.stroke(120, T, start=0.7, end=0.6).c(116, 560, 124, 480, 120, 400)
+    m.stroke(300, 400, start=0.6, end=0.6, soft=14).c(298, 500, 300, 580, 304, T).c(340, 560, 380, 500, 410, 470).c(440, 500, 480, 560, 520, T).c(524, 580, 526, 500, 524, 400)
+    m.post = (0.85, 0, 0, 0.85, 0, 100)
+
+
 def outline(m):
     path = pathops.Path()
     for s in m.strokes:
@@ -674,6 +1233,24 @@ def outline(m):
         dot = pathops.Path()
         circle(dot, x, y, r)
         path = pathops.op(path, dot, pathops.PathOp.UNION)
+    if m.post:
+        a, b, c, d, e, f = m.post
+        moved = pathops.Path()
+        pen = moved.getPen()
+        for verb, pts in path:
+            q = [(a * x + c * y + e, b * x + d * y + f) for x, y in pts]
+            if verb.name == "MOVE":
+                pen.moveTo(q[0])
+            elif verb.name == "LINE":
+                pen.lineTo(q[0])
+            elif verb.name == "CUBIC":
+                pen.curveTo(*q)
+            elif verb.name == "QUAD":
+                pen.qCurveTo(*q)
+            elif verb.name == "CLOSE":
+                pen.closePath()
+        moved.simplify(fix_winding=True)
+        path = moved
     contours, cur = [], None
     clean = pathops.Path()
     for c in path.contours:

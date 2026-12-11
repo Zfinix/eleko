@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="emdash" format="2">
+  <advance width="1012"/>
+  <unicode hex="2014"/>
+  <outline>
+    <contour>
+      <point x="769" y="218"/>
+      <point x="839" y="235"/>
+      <point x="911" y="246" type="curve"/>
+      <point x="930" y="249"/>
+      <point x="975" y="247"/>
+      <point x="979" y="270" type="curve"/>
+      <point x="982" y="283"/>
+      <point x="973" y="294"/>
+      <point x="960" y="296" type="curve"/>
+      <point x="949" y="297"/>
+      <point x="936" y="294"/>
+      <point x="924" y="294" type="curve"/>
+      <point x="856" y="294"/>
+      <point x="789" y="312"/>
+      <point x="721" y="312" type="curve"/>
+      <point x="672" y="312"/>
+      <point x="623" y="317"/>
+      <point x="574" y="317" type="curve"/>
+      <point x="481" y="317"/>
+      <point x="388" y="325"/>
+      <point x="295" y="325" type="curve"/>
+      <point x="247" y="325"/>
+      <point x="196" y="327"/>
+      <point x="148" y="320" type="curve"/>
+      <point x="129" y="317"/>
+      <point x="111" y="310"/>
+      <point x="94" y="304" type="curve"/>
+      <point x="73" y="298"/>
+      <point x="35" y="301"/>
+      <point x="32" y="273" type="curve"/>
+      <point x="30" y="258"/>
+      <point x="41" y="245"/>
+      <point x="56" y="244" type="curve"/>
+      <point x="69" y="242"/>
+      <point x="82" y="244"/>
+      <point x="95" y="242" type="curve"/>
+      <point x="118" y="238"/>
+      <point x="141" y="231"/>
+      <point x="166" y="231" type="curve"/>
+      <point x="181" y="231"/>
+      <point x="196" y="231"/>
+      <point x="211" y="231" type="curve"/>
+      <point x="373" y="231"/>
+      <point x="535" y="218"/>
+      <point x="697" y="218" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

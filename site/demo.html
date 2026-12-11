@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akwa Display</title>
+<title>Eleko</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: "Akwa Display"; src: url("fonts/AkwaDisplay-Bold.otf?v=11") format("opentype"); font-display: block; }
+@font-face { font-family: "Eleko"; src: url("fonts/Eleko-Regular.ttf?v=20") format("truetype"); font-display: block; }
 :root {
   --paper: #fbfaf7;
   --ink: #16161a;
@@ -19,10 +19,10 @@
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-font-smoothing: antialiased; }
 body { background: var(--paper); color: var(--ink); font: 400 14px/1.5 Inter, system-ui, sans-serif; }
-.akwa { font-family: "Akwa Display"; font-weight: 400; }
+.eleko { font-family: "Eleko"; font-weight: 400; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 header { display: flex; justify-content: space-between; align-items: center; height: 72px; }
-header .akwa { font-size: 26px; }
+header .eleko { font-size: 26px; }
 header nav { display: flex; gap: 28px; color: var(--muted); }
 header a { color: inherit; text-decoration: none; transition: color .15s; }
 @media (hover: hover) { header a:hover { color: var(--ink); } }
@@ -51,7 +51,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px;
 
 .glyphs { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.grid button { aspect-ratio: 1; display: grid; place-items: center; font-family: "Akwa Display"; font-size: 34px; color: var(--ink); background: none; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: background .12s; }
+.grid button { aspect-ratio: 1; display: grid; place-items: center; font-family: "Eleko"; font-size: 34px; color: var(--ink); background: none; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: background .12s; }
 .grid button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 @media (hover: hover) { .grid button:hover:not([aria-pressed="true"]) { background: #f1efe9; } }
 .inspect { position: sticky; top: 32px; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
@@ -75,15 +75,15 @@ footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex;
 <body>
 <div class="wrap">
   <header>
-    <span class="akwa">Akwa</span>
+    <span class="eleko">Eleko</span>
     <nav><a href="#type">Type</a><a href="#sizes">Sizes</a><a href="#glyphs">Glyphs</a></nav>
   </header>
 
   <div class="hero">
-    <h1 class="akwa">Akwa</h1>
+    <h1 class="eleko">Eleko</h1>
     <div class="meta">
-      <div><b>Akwa Display</b>Bold, 0.2</div>
-      <div><b>77 glyphs</b>A to Z, a to z, 0 to 9</div>
+      <div><b>Eleko</b>Regular, 1.000</div>
+      <div><b>341 glyphs</b>Latin, Yoruba and Igbo</div>
       <div><b>Display</b>Best from 48px up</div>
       <div><b>Drawn from</b>Nsibidi marks and adire cloth</div>
     </div>
@@ -99,22 +99,22 @@ footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex;
       <input type="range" id="size" min="32" max="240" value="120">
       <span class="size-out" id="sizeOut">120px</span>
     </div>
-    <div id="tester" class="akwa" contenteditable="true" spellcheck="false">Cloth dyed in Abeokuta</div>
+    <div id="tester" class="eleko" contenteditable="true" spellcheck="false">Cloth dyed in Abeokuta</div>
   </section>
 
   <section id="sizes" class="waterfall">
-    <p class="akwa" style="font-size:160px"><small>160</small>Ukara</p>
-    <p class="akwa" style="font-size:112px"><small>112</small>Indigo &amp; ochre</p>
-    <p class="akwa" style="font-size:80px"><small>80</small>Marks that carry meaning</p>
-    <p class="akwa" style="font-size:56px"><small>56</small>Every spiral starts with a single dot</p>
-    <p class="akwa" style="font-size:40px"><small>40</small>Calabar, Enugu, Lagos, Abeokuta, Ibadan, Owerri</p>
+    <p class="eleko" style="font-size:160px"><small>160</small>Ukara</p>
+    <p class="eleko" style="font-size:112px"><small>112</small>Indigo &amp; ochre</p>
+    <p class="eleko" style="font-size:80px"><small>80</small>Marks that carry meaning</p>
+    <p class="eleko" style="font-size:56px"><small>56</small>Every spiral starts with a single dot</p>
+    <p class="eleko" style="font-size:40px"><small>40</small>Calabar, Enugu, Lagos, Abeokuta, Ibadan, Owerri</p>
   </section>
 
   <section id="glyphs">
     <div class="glyphs">
       <div class="grid" id="grid"></div>
       <aside class="inspect">
-        <div class="big akwa" id="big">A</div>
+        <div class="big eleko" id="big">A</div>
         <dl><dt>Character</dt><dd id="gChar">A</dd><dt>Unicode</dt><dd id="gCode">U+0041</dd></dl>
       </aside>
     </div>
@@ -122,12 +122,12 @@ footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex;
 
 
   <footer>
-    <span>Akwa Display, 2026</span>
+    <span>Eleko, 2026</span>
     <span>Chiziaruhoma Ogbonda</span>
   </footer>
 </div>
 <script>
-const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&@!?.,:;'’\"-()/";
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÀÁÂÄÇÉÈÊËÍÑÓÒÔÖÚÜẸẹỌọṢṣỊịỤụàáâäçéèêëíñóòôöúüßÆæŒœØø&@!?.,:;'’‘“”\"-–—()[]{}/$£€¥¢%+=×÷#*";
 const grid = document.getElementById("grid");
 const big = document.getElementById("big");
 const pick = btn => {
