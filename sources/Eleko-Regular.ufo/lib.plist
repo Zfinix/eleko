@@ -200,6 +200,9 @@
       <string>uni01B4</string>
       <string>uni019F</string>
       <string>uni0275</string>
+      <string>hookabovecomb</string>
+      <string>uni031B</string>
+      <string>uni0331</string>
       <string>uni00A0</string>
       <string>grave</string>
       <string>dieresis</string>
@@ -425,6 +428,84 @@
       <string>uni1EC7</string>
       <string>uni1ED8</string>
       <string>uni1ED9</string>
+      <string>Ohorn</string>
+      <string>ohorn</string>
+      <string>Uhorn</string>
+      <string>uhorn</string>
+      <string>uni1EA0</string>
+      <string>uni1EA1</string>
+      <string>uni1EA2</string>
+      <string>uni1EA3</string>
+      <string>uni1EA4</string>
+      <string>uni1EA5</string>
+      <string>uni1EA6</string>
+      <string>uni1EA7</string>
+      <string>uni1EA8</string>
+      <string>uni1EA9</string>
+      <string>uni1EAA</string>
+      <string>uni1EAB</string>
+      <string>uni1EAC</string>
+      <string>uni1EAD</string>
+      <string>uni1EAE</string>
+      <string>uni1EAF</string>
+      <string>uni1EB0</string>
+      <string>uni1EB1</string>
+      <string>uni1EB2</string>
+      <string>uni1EB3</string>
+      <string>uni1EB4</string>
+      <string>uni1EB5</string>
+      <string>uni1EB6</string>
+      <string>uni1EB7</string>
+      <string>uni1EBA</string>
+      <string>uni1EBB</string>
+      <string>uni1EBE</string>
+      <string>uni1EBF</string>
+      <string>uni1EC0</string>
+      <string>uni1EC1</string>
+      <string>uni1EC2</string>
+      <string>uni1EC3</string>
+      <string>uni1EC4</string>
+      <string>uni1EC5</string>
+      <string>uni1EC8</string>
+      <string>uni1EC9</string>
+      <string>uni1ECE</string>
+      <string>uni1ECF</string>
+      <string>uni1ED0</string>
+      <string>uni1ED1</string>
+      <string>uni1ED2</string>
+      <string>uni1ED3</string>
+      <string>uni1ED4</string>
+      <string>uni1ED5</string>
+      <string>uni1ED6</string>
+      <string>uni1ED7</string>
+      <string>uni1EDA</string>
+      <string>uni1EDB</string>
+      <string>uni1EDC</string>
+      <string>uni1EDD</string>
+      <string>uni1EDE</string>
+      <string>uni1EDF</string>
+      <string>uni1EE0</string>
+      <string>uni1EE1</string>
+      <string>uni1EE2</string>
+      <string>uni1EE3</string>
+      <string>uni1EE6</string>
+      <string>uni1EE7</string>
+      <string>uni1EE8</string>
+      <string>uni1EE9</string>
+      <string>uni1EEA</string>
+      <string>uni1EEB</string>
+      <string>uni1EEC</string>
+      <string>uni1EED</string>
+      <string>uni1EEE</string>
+      <string>uni1EEF</string>
+      <string>uni1EF0</string>
+      <string>uni1EF1</string>
+      <string>uni1EF4</string>
+      <string>uni1EF5</string>
+      <string>uni1EF6</string>
+      <string>uni1EF7</string>
+      <string>uni1EF8</string>
+      <string>uni1EF9</string>
       <string>iogonek.dotless</string>
       <string>uni1ECB.dotless</string>
       <string>ij.dotless</string>

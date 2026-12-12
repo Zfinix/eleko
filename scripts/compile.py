@@ -31,7 +31,7 @@ def mark_features(glyphs, order):
         cls = "@MC" + a["name"]
         lines.append(f"markClass {n} <anchor {a['x']} {a['y']}> {cls};")
     out = "\n".join(lines) + "\n\nfeature mark {\n"
-    for kind in ("top", "bottom"):
+    for kind in ("top", "bottom", "horn"):
         out += f"  lookup mark_{kind} {{\n"
         for n, g in bases.items():
             a = next((a for a in g.anchors if a["name"] == kind), None)

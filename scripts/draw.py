@@ -1411,6 +1411,22 @@ def _obar(m):
     hbar(m, -20, 420, XM)
 
 
+@glyph("\u0309", None, None)
+def _hookabovecomb(m):
+    m.stroke(-60, MT + 100, start=0.6, end=0.4, scale=0.85).c(-30, MT + 160, 60, MT + 160, 56, MT + 100).c(52, MT + 60, 10, MT + 60, 4, MT + 10)
+
+
+@glyph("\u031B", None, None)
+def _horncomb(m):
+    m.stroke(-50, -10, start=0.9, end=0.6).c(30, 0, 100, 40, 110, 150)
+    m.dot(110, 150, 46)
+
+
+@glyph("\u0331", None, None)
+def _macronbelowcomb(m):
+    m.stroke(-130, -100, start=0.5, end=0.5).c(-40, -76, 40, -116, 130, -94)
+
+
 def outline(m):
     path = pathops.Path()
     for s in m.strokes:

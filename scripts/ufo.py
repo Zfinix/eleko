@@ -38,11 +38,13 @@ SPACING = {
     "˘": "̆", "˙": "̇", "¨": "̈", "˚": "̊", "˝": "̋",
     "ˇ": "̌", "¸": "̧", "˛": "̨",
 }
-BELOW = {"̣", "̦", "̧", "̨", "̩"}
+BELOW = {"̣", "̦", "̧", "̨", "̩", "̱"}
+HORN = "̛"
+BESIDE = {"́", "̀", "̉"}
 COMMA_BELOW = set("GKLNRgklnr")
 ASCENDERS = set("bdhklþħđ")
 ALT_CARON = set("dlLt")
-EXTRA = "ẸẹỌọṢṣỊịỤụṄṅǸǹḾḿĔĕĨĩĬĭĲĳĿŀŊŋŌōŎŏŖŗŜŝŢţŦŧŨũŬŭſƷǍǎǓǔǤǥǦǧǨǩǮǯǾǿȞȟʒʻẼẽ₹◌\u2028\u2029\u0329ʼƁɓƊɗƘƙƳƴƆɔƐɛƝɲƟɵǏǐǑǒỆệỘộ"
+EXTRA = "ẸẹỌọṢṣỊịỤụṄṅǸǹḾḿĔĕĨĩĬĭĲĳĿŀŊŋŌōŎŏŖŗŜŝŢţŦŧŨũŬŭſƷǍǎǓǔǤǥǦǧǨǩǮǯǾǿȞȟʒʻẼẽ₹◌\u2028\u2029\u0329ʼƁɓƊɗƘƙƳƴƆɔƐɛƝɲƟɵǏǐǑǒỆệỘợ̱̂̉ƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẺẻẾếỀềỂểỄễỈỉỎỏỐốỒồỔổỖỗỚớỜờỞởỠỡỢợỦủỨứỪừỬửỮữỰựỴỵỶỷỸỹ"
 MATH = "+−=<>×÷"
 SOFT_DOTTED = {"i": "ı", "j": "ȷ", "į": "ı̨", "ị": "ı̣"}
 
@@ -128,6 +130,9 @@ def top_of(key):
 
 def add_anchors(glyphs):
     for g in glyphs.values():
+        if g.mark and g.key == HORN:
+            g.anchors = [{"name": "_horn", "x": 0, "y": 0}]
+            continue
         if g.mark:
             below = g.key in BELOW
             g.anchors = [{"name": "_bottom" if below else "_top", "x": 0, "y": 0 if below else XT}]
@@ -138,7 +143,7 @@ def add_anchors(glyphs):
         if g.key == "◌":
             x0, y0, x1, y1 = bounds(g.contours)
             cx = int(round(float((x0 + x1) / 2)))
-            g.anchors = [{"name": "top", "x": cx, "y": XT + 20}, {"name": "bottom", "x": cx, "y": 0}, {"name": "ogonek", "x": int(x1) - 40, "y": 0}]
+            g.anchors = [{"name": "top", "x": cx, "y": XT + 20}, {"name": "bottom", "x": cx, "y": 0}, {"name": "ogonek", "x": int(x1) - 40, "y": 0}, {"name": "horn", "x": int(x1) - 30, "y": XT - 60}]
             continue
         if len(g.key) != 1 or not g.contours or not unicodedata.category(g.key).startswith("L"):
             continue
@@ -148,6 +153,9 @@ def add_anchors(glyphs):
             {"name": "bottom", "x": int(round(band_x(g.contours, -40, 120))), "y": 0},
             {"name": "ogonek", "x": int(round(band_x(g.contours, -40, 120, "max") - 40)), "y": 0},
         ]
+        if g.key in "OoUu":
+            y = T - 90 if g.key.isupper() else XT - 60
+            g.anchors.append({"name": "horn", "x": int(round(band_x(g.contours, y - 30, y + 30, "max") - 30)), "y": y})
         if g.key in ALT_CARON:
             stem_top = {"t": XT + 170, "L": T}.get(g.key, ASC)
             g.anchors.append({"name": "caron", "x": int(round(band_x(g.contours, stem_top - 160, stem_top, "max") + 40)), "y": stem_top})
@@ -209,7 +217,19 @@ def combine(by_char, name, ch, base, marks, unicodes):
     comps = [(b.name, 0, 0)]
     stack_top = anchor(b, "top")
     stack_bottom = anchor(b, "bottom")
+    stacked = sum(1 for mk in marks if mk not in BELOW and mk != HORN) >= 2
+    if stacked and base.isupper():
+        stack_top = {"x": stack_top["x"], "y": T + 20}
+    prev = None
     for mk in marks:
+        if mk == HORN:
+            a = anchor(b, "horn")
+            comps.append((by_char[mk].name, a["x"], a["y"]))
+            continue
+        if prev and prev[0] == "̂" and mk in BESIDE:
+            comps.append((by_char[mk].name, prev[1] + (-200 if mk == "̀" else 190), prev[2] + 70))
+            prev = None
+            continue
         if mk == "̧" and base in COMMA_BELOW:
             mk = "̦"
         if ch == "ģ":
@@ -225,8 +245,9 @@ def combine(by_char, name, ch, base, marks, unicodes):
         else:
             dy = stack_top["y"] - XT
             comps.append((m.name, stack_top["x"], dy))
-            stack_top = {"x": stack_top["x"], "y": dy + anchor(m, "top")["y"]}
-    inherited = [dict(a) for a in b.anchors if a["name"] != "caron"]
+            prev = (mk, stack_top["x"], dy)
+            stack_top = {"x": stack_top["x"], "y": dy + anchor(m, "top")["y"] - (25 if stacked else 0)}
+    inherited = [dict(a) for a in b.anchors if a["name"] not in ("caron", "horn")]
     for a in inherited:
         if a["name"] == "top":
             a.update(x=int(stack_top["x"]), y=int(stack_top["y"]))
@@ -258,7 +279,8 @@ def kern_groups(glyphs):
 
 def write(glyphs, order):
     boxes = [b for b in (full_bounds(glyphs, n) for n in order) if b]
-    top = int(np.ceil(max(b[3] for b in boxes) / 10) * 10)
+    single = [full_bounds(glyphs, n) for n in order if sum(1 for c in glyphs[n].components if glyphs[c[0]].mark and glyphs[c[0]].key not in BELOW) < 2]
+    top = int(np.ceil(max(b[3] for b in single if b) / 10) * 10)
     bottom = min(-280, int(np.floor(min(b[1] for b in boxes) / 10) * 10))
     if OUT.exists():
         shutil.rmtree(OUT)

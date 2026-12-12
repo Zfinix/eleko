@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1EA3" format="2">
+  <advance width="579"/>
+  <unicode hex="1EA3"/>
+  <anchor x="293" y="771" name="top"/>
+  <anchor x="316" y="0" name="bottom"/>
+  <anchor x="518" y="0" name="ogonek"/>
+  <outline>
+    <component base="a"/>
+    <component base="hookabovecomb" xOffset="293" yOffset="20"/>
+  </outline>
+</glyph>
