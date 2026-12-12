@@ -43,12 +43,14 @@ The designspace also builds with the Google Fonts toolchain: `make gftools` runs
 
 ## Pages
 
-Serve `site/` with any static server, for example `python3 -m http.server 8778 -d site`.
+The site is live at https://eleko.chizi.app. Serve `site/` locally with any static server, for example `python3 -m http.server 8778 -d site`, and deploy it with `bunx wrangler deploy`.
 
-- `demo.html`: type tester, size waterfall and glyph inspector
+- `index.html`: the home page, with the presentation renders, type tester, weight waterfall, glyph inspector and download
+- `present/patterns.html` and `present/vectors.html`: the cloth and vector pattern sets
 - `specimen.html`: adire specimen
 - `accents.html` and `kern.html`: accent and kerning checks
-- `present/`: the brand presentation, rendered with Blender from `presentation/render.py`
+
+The renders come from Blender with `presentation/render.py`, and the vector patterns from `presentation/patterns.py`.
 
 ## License
 
