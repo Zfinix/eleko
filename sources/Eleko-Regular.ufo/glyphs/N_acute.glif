@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Nacute" format="2">
-  <advance width="732"/>
+  <advance width="734"/>
   <unicode hex="0143"/>
-  <anchor x="355" y="986" name="top"/>
-  <anchor x="368" y="0" name="bottom"/>
+  <anchor x="356" y="984" name="top"/>
+  <anchor x="369" y="0" name="bottom"/>
   <anchor x="618" y="0" name="ogonek"/>
   <outline>
     <component base="N"/>
-    <component base="acutecomb" xOffset="355" yOffset="253"/>
+    <component base="acutecomb" xOffset="356" yOffset="253"/>
   </outline>
 </glyph>

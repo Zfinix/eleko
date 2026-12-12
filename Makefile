@@ -1,19 +1,21 @@
 PY ?= .venv/bin/python
 
-build: fonts/ttf/Eleko-Regular.ttf
+build: fonts/variable/Eleko[wght].ttf
 
-sources/Eleko-Regular.ufo: scripts/draw.py scripts/fit.py scripts/kern.py scripts/ufo.py sources/glyphset.nam
+build/masters.json: scripts/draw.py scripts/vary.py
 	$(PY) scripts/draw.py
+
+sources/Eleko.designspace: build/masters.json scripts/kern.py scripts/ufo.py sources/glyphset.nam
 	$(PY) scripts/ufo.py
 
-fonts/ttf/Eleko-Regular.ttf: sources/Eleko-Regular.ufo scripts/compile.py
+fonts/variable/Eleko[wght].ttf: sources/Eleko.designspace scripts/compile.py
 	$(PY) scripts/compile.py
-	cp fonts/ttf/Eleko-Regular.ttf site/fonts/
+	cp "fonts/variable/Eleko[wght].ttf" site/fonts/Eleko.ttf
 
 gftools:
 	gftools builder sources/config.yaml
 
 test:
-	fontspector --profile googlefonts fonts/ttf/Eleko-Regular.ttf
+	fontspector --profile googlefonts "fonts/variable/Eleko[wght].ttf"
 
 .PHONY: build gftools test

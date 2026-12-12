@@ -15,7 +15,7 @@
     <key>italicAngle</key>
     <integer>0</integer>
     <key>openTypeHheaAscender</key>
-    <integer>1030</integer>
+    <integer>1050</integer>
     <key>openTypeHheaDescender</key>
     <integer>-280</integer>
     <key>openTypeHheaLineGap</key>
@@ -40,7 +40,7 @@
     <key>openTypeOS2Type</key>
     <array/>
     <key>openTypeOS2TypoAscender</key>
-    <integer>1030</integer>
+    <integer>1050</integer>
     <key>openTypeOS2TypoDescender</key>
     <integer>-280</integer>
     <key>openTypeOS2TypoLineGap</key>

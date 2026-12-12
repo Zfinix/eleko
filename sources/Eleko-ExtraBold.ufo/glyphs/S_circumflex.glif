@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Scircumflex" format="2">
+  <advance width="724"/>
+  <unicode hex="015C"/>
+  <anchor x="349" y="988" name="top"/>
+  <anchor x="348" y="0" name="bottom"/>
+  <anchor x="596" y="0" name="ogonek"/>
+  <outline>
+    <component base="S"/>
+    <component base="circumflexcomb" xOffset="349" yOffset="253"/>
+  </outline>
+</glyph>

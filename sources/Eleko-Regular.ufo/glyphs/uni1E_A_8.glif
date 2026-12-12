@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EA8" format="2">
-  <advance width="813"/>
+  <advance width="827"/>
   <unicode hex="1EA8"/>
-  <anchor x="399" y="931" name="top"/>
-  <anchor x="385" y="0" name="bottom"/>
-  <anchor x="650" y="0" name="ogonek"/>
+  <anchor x="399" y="911" name="top"/>
+  <anchor x="386" y="0" name="bottom"/>
+  <anchor x="649" y="0" name="ogonek"/>
   <outline>
     <component base="A"/>
     <component base="circumflexcomb" xOffset="399" yOffset="213"/>

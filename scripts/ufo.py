@@ -7,15 +7,17 @@ from types import SimpleNamespace
 
 import numpy as np
 from fontTools import agl
+from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
 from fontTools.ufoLib import UFOWriter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fit
 import kern
 from draw import ASC, CAP, T, XT
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "sources" / "Eleko-Regular.ufo"
+SOURCES = ROOT / "sources"
+MASTERS = {"Light": 300, "Regular": 400, "ExtraBold": 800}
+INSTANCES = {"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "ExtraBold": 800}
 CORE = ROOT / "sources" / "glyphset.nam"
 VERSION = (1, 0)
 
@@ -49,6 +51,11 @@ MATH = "+−=<>×÷"
 SOFT_DOTTED = {"i": "ı", "j": "ȷ", "į": "ı̨", "ị": "ı̣"}
 
 
+def bezier(c, t):
+    u = 1 - t
+    return u**3 * c[0] + 3 * u * u * t * c[1] + 3 * u * t * t * c[2] + t**3 * c[3]
+
+
 def gname(key):
     if len(key) > 1:
         return key
@@ -71,22 +78,13 @@ def codepoints():
     return list(dict.fromkeys(cps + [ord(c) for c in EXTRA]))
 
 
-def fitted(contours):
-    out = []
-    for c in contours:
-        segs = fit.fit_contour(c)
-        if segs:
-            out.append([[tuple(int(round(float(v))) for v in q) for q in seg] for seg in segs])
-    return out
-
-
 def bounds(cs):
     pts = np.array([q for c in cs for seg in c for q in seg])
     return pts[:, 0].min(), pts[:, 1].min(), pts[:, 0].max(), pts[:, 1].max()
 
 
 def band_x(cs, y0, y1, mode="mid"):
-    pts = np.array([fit.bezier([np.array(q) for q in seg], t) for c in cs for seg in c for t in np.linspace(0, 1, 9)])
+    pts = np.array([bezier([np.array(q) for q in seg], t) for c in cs for seg in c for t in np.linspace(0, 1, 9)])
     sel = pts[(pts[:, 1] >= y0) & (pts[:, 1] <= y1)]
     if not len(sel):
         sel = pts
@@ -95,19 +93,18 @@ def band_x(cs, y0, y1, mode="mid"):
     return float((sel[:, 0].min() + sel[:, 0].max()) / 2)
 
 
-def build_glyphs():
-    data = json.loads((ROOT / "build" / "outlines.json").read_text())
+def build_glyphs(data, master):
     glyphs = {}
     for key, g in data.items():
         name = gname(key)
-        cs = fitted(g["contours"])
+        cs = [[[tuple(int(round(v)) for v in q) for q in seg] for seg in c] for c in g["masters"][master]]
         uni = [ord(key)] if len(key) == 1 else []
         if g["lsb"] is None:
             glyphs[name] = SimpleNamespace(name=name, contours=cs, components=[], width=0, unicodes=uni, anchors=[], mark=True, key=key)
             continue
         xmin = bounds(cs)[0]
-        dx = g["lsb"] - xmin
-        cs = [[[(int(round(float(x + dx))), y) for x, y in seg] for seg in c] for c in cs]
+        dx = int(round(float(g["lsb"] - xmin)))
+        cs = [[[(x + dx, y) for x, y in seg] for seg in c] for c in cs]
         width = int(round(float(bounds(cs)[2] + g["rsb"])))
         glyphs[name] = SimpleNamespace(name=name, contours=cs, components=[], width=width, unicodes=uni, anchors=[], mark=False, key=key)
     target = glyphs[gname("+")].width
@@ -277,16 +274,21 @@ def kern_groups(glyphs):
     return {b: m for b, m in groups.items() if len(m) > 1}
 
 
-def write(glyphs, order):
+def metrics(glyphs, order):
     boxes = [b for b in (full_bounds(glyphs, n) for n in order) if b]
     single = [full_bounds(glyphs, n) for n in order if sum(1 for c in glyphs[n].components if glyphs[c[0]].mark and glyphs[c[0]].key not in BELOW) < 2]
     top = int(np.ceil(max(b[3] for b in single if b) / 10) * 10)
     bottom = min(-280, int(np.floor(min(b[1] for b in boxes) / 10) * 10))
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    writer = UFOWriter(OUT, formatVersion=3)
+    return top, bottom
+
+
+def write(glyphs, order, style, weight, top, bottom, pairs):
+    out = SOURCES / f"Eleko-{style}.ufo"
+    if out.exists():
+        shutil.rmtree(out)
+    writer = UFOWriter(out, formatVersion=3)
     info = SimpleNamespace(
-        familyName="Eleko", styleName="Regular", styleMapFamilyName="Eleko", styleMapStyleName="regular",
+        familyName="Eleko", styleName=style, styleMapFamilyName="Eleko" if style == "Regular" else f"Eleko {style}", styleMapStyleName="regular",
         versionMajor=VERSION[0], versionMinor=VERSION[1], unitsPerEm=1000,
         ascender=ASC, descender=-190, capHeight=T, xHeight=XT, italicAngle=0,
         copyright="Copyright 2026 The Eleko Project Authors (https://github.com/Zfinix/eleko)",
@@ -294,7 +296,7 @@ def write(glyphs, order):
         openTypeNameManufacturer="Chiziaruhoma Ogbonda", openTypeNameManufacturerURL="https://github.com/Zfinix/eleko",
         openTypeNameLicense="This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
         openTypeNameLicenseURL="https://openfontlicense.org",
-        openTypeOS2WeightClass=400, openTypeOS2WidthClass=5, openTypeOS2Type=[], openTypeOS2VendorID="NONE",
+        openTypeOS2WeightClass=weight, openTypeOS2WidthClass=5, openTypeOS2Type=[], openTypeOS2VendorID="NONE",
         openTypeOS2Selection=[7, 8], openTypeOS2TypoAscender=top, openTypeOS2TypoDescender=bottom, openTypeOS2TypoLineGap=0,
         openTypeHheaAscender=top, openTypeHheaDescender=bottom, openTypeHheaLineGap=0,
         postscriptUnderlinePosition=-150, postscriptUnderlineThickness=50,
@@ -320,7 +322,6 @@ def write(glyphs, order):
     writer.writeLib({"public.glyphOrder": order, "public.postscriptNames": {}})
     writer.writeFeatures(features(glyphs))
     groups = kern_groups(glyphs)
-    pairs = kern.kerning({n: glyphs[n] for n in order})
     ufo_groups, kerning = {}, {}
     for b, members in groups.items():
         ufo_groups[f"public.kern1.{b}"] = members
@@ -331,7 +332,6 @@ def write(glyphs, order):
         kerning[(left, right)] = v
     writer.writeGroups(ufo_groups)
     writer.writeKerning(kerning)
-    print(f"{len(pairs)} kerning pairs")
     writer.writeLayerContents()
     writer.close()
 
@@ -353,15 +353,39 @@ def features(glyphs):
     return "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem latn CAT;\n\n" + ccmp + "feature locl {\n  script latn;\n  language CAT;\n  sub l periodcentered' l by periodcentered.loclCAT;\n  sub L periodcentered' L by periodcentered.loclCAT.case;\n} locl;\n"
 
 
-def main():
-    glyphs = build_glyphs()
+def master(data, style):
+    glyphs = build_glyphs(data, style)
     add_anchors(glyphs)
-    made = compose(glyphs)
+    compose(glyphs)
     first = [".notdef", "space"]
     glyphs["space"] = SimpleNamespace(name="space", contours=[], components=[], width=240, unicodes=[32], anchors=[], mark=False, key=" ")
     order = first + [n for n in glyphs if n not in first]
-    write(glyphs, order)
-    print(f"{len(order)} glyphs, {len(made)} composites -> {OUT.relative_to(ROOT)}")
+    return glyphs, order
+
+
+def designspace():
+    doc = DesignSpaceDocument()
+    doc.addAxis(AxisDescriptor(tag="wght", name="Weight", minimum=min(MASTERS.values()), default=MASTERS["Regular"], maximum=max(MASTERS.values())))
+    for style, w in MASTERS.items():
+        doc.addSource(SourceDescriptor(filename=f"Eleko-{style}.ufo", familyName="Eleko", styleName=style, location={"Weight": w}))
+    for style, w in INSTANCES.items():
+        doc.addInstance(InstanceDescriptor(familyName="Eleko", styleName=style, location={"Weight": w}, postScriptFontName=f"Eleko-{style}"))
+    doc.write(SOURCES / "Eleko.designspace")
+
+
+def main():
+    data = json.loads((ROOT / "build" / "masters.json").read_text())
+    built = {style: master(data, style) for style in MASTERS}
+    glyphs, order = built["Regular"]
+    pairs = kern.kerning({n: glyphs[n] for n in order})
+    tops = [metrics(*built[s]) for s in MASTERS]
+    top, bottom = max(t for t, _ in tops), min(b for _, b in tops)
+    for style, (g, o) in built.items():
+        values = pairs if style == "Regular" else kern.kerning({n: g[n] for n in o}, keep=pairs)
+        values = {p: values.get(p, 0) for p in pairs}
+        write(g, o, style, MASTERS[style], top, bottom, values)
+    designspace()
+    print(f"{len(order)} glyphs, {len(pairs)} kerning pairs, masters {', '.join(MASTERS)}")
 
 
 if __name__ == "__main__":

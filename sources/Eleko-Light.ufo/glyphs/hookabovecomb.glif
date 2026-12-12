@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hookabovecomb" format="2">
+  <unicode hex="0309"/>
+  <anchor x="0" y="455" name="_top"/>
+  <anchor x="0" y="744" name="top"/>
+  <outline>
+    <contour>
+      <point x="-75" y="644"/>
+      <point x="-76" y="637"/>
+      <point x="-70" y="631" type="curve"/>
+      <point x="-60" y="623"/>
+      <point x="-51" y="629"/>
+      <point x="-45" y="638" type="curve"/>
+      <point x="-37" y="649"/>
+      <point x="-30" y="662"/>
+      <point x="-16" y="666" type="curve"/>
+      <point x="-5" y="670"/>
+      <point x="8" y="667"/>
+      <point x="18" y="660" type="curve"/>
+      <point x="21" y="658"/>
+      <point x="23" y="655"/>
+      <point x="26" y="653" type="curve"/>
+      <point x="31" y="648"/>
+      <point x="34" y="642"/>
+      <point x="34" y="635" type="curve"/>
+      <point x="33" y="620"/>
+      <point x="20" y="608"/>
+      <point x="12" y="596" type="curve"/>
+      <point x="4" y="586"/>
+      <point x="-14" y="561"/>
+      <point x="-7" y="547" type="curve"/>
+      <point x="-4" y="542"/>
+      <point x="3" y="539"/>
+      <point x="8" y="541" type="curve"/>
+      <point x="17" y="543"/>
+      <point x="17" y="553"/>
+      <point x="20" y="561" type="curve"/>
+      <point x="28" y="589"/>
+      <point x="55" y="602"/>
+      <point x="68" y="627" type="curve"/>
+      <point x="85" y="657"/>
+      <point x="72" y="696"/>
+      <point x="37" y="706" type="curve"/>
+      <point x="10" y="714"/>
+      <point x="-18" y="698"/>
+      <point x="-40" y="683" type="curve"/>
+      <point x="-51" y="675"/>
+      <point x="-67" y="664"/>
+      <point x="-72" y="651" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

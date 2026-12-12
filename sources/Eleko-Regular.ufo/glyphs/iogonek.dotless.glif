@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="iogonek.dotless" format="2">
-  <advance width="251"/>
-  <anchor x="126" y="475" name="top"/>
+  <advance width="253"/>
+  <anchor x="127" y="475" name="top"/>
   <anchor x="123" y="0" name="bottom"/>
-  <anchor x="130" y="0" name="ogonek"/>
+  <anchor x="131" y="0" name="ogonek"/>
   <outline>
     <component base="idotless"/>
-    <component base="ogonekcomb" xOffset="130"/>
+    <component base="ogonekcomb" xOffset="131"/>
   </outline>
 </glyph>

@@ -11,7 +11,7 @@ Every letter is one brush stroke that swells on the turn and thins on the run. C
 
 ## Coverage
 
-One style, Regular, with 505 glyphs:
+A variable weight axis from 300 to 800, with 505 glyphs:
 
 - Google Fonts Latin Core
 - Yoruba and Igbo dot-below letters (Ẹ ẹ Ọ ọ Ṣ ṣ Ị ị Ụ ụ) and Ṅ ṅ Ǹ ǹ Ḿ ḿ
@@ -25,7 +25,7 @@ Eleko is made for headlines, signs and packaging, and works best from 48px up.
 
 ## Building
 
-The true sources are the brush drawings in `scripts/draw.py`. The build turns them into a UFO in `sources/`, then compiles the TTF in `fonts/ttf/`.
+Eleko is a variable font with a weight axis from Light 300 to ExtraBold 800. The true sources are the brush drawings in `scripts/draw.py`. Each letter is a set of strokes along a centreline, and every weight sweeps the same centrelines with a different brush width, so the masters are compatible by construction.
 
 ```sh
 python3 -m venv .venv
@@ -33,13 +33,13 @@ python3 -m venv .venv
 make build
 ```
 
-- `scripts/draw.py` sweeps a tapered brush along each letter's centreline and unions the strokes with skia-pathops
-- `scripts/fit.py` fits clean cubic curves to the swept outlines
-- `scripts/kern.py` measures letter profiles and writes kerning
-- `scripts/ufo.py` writes `sources/Eleko-Regular.ufo` with anchors, accented composites and kerning groups
-- `scripts/compile.py` builds `fonts/ttf/Eleko-Regular.ttf` from the UFO
+- `scripts/draw.py` holds the brush drawings and sweeps each stroke at the Light, Regular and ExtraBold widths
+- `scripts/vary.py` turns each stroke into one outline and fits all three masters on shared segment breaks
+- `scripts/kern.py` measures letter profiles and writes kerning for each master
+- `scripts/ufo.py` writes the three UFO masters and `sources/Eleko.designspace`, with anchors, accented composites and kerning groups
+- `scripts/compile.py` converts the masters to TrueType curves together and builds `fonts/variable/Eleko[wght].ttf`
 
-The UFO also builds with the Google Fonts toolchain: `make gftools` runs `gftools builder sources/config.yaml`. Check the result with `make test`, which runs Fontspector with the googlefonts profile.
+The designspace also builds with the Google Fonts toolchain: `make gftools` runs `gftools builder sources/config.yaml`. Check the result with `make test`, which runs Fontspector with the googlefonts profile.
 
 ## Pages
 

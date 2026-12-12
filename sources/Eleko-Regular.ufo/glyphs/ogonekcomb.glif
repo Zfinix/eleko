@@ -2,56 +2,54 @@
 <glyph name="ogonekcomb" format="2">
   <unicode hex="0328"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-218" name="bottom"/>
+  <anchor x="0" y="-214" name="bottom"/>
   <outline>
     <contour>
-      <point x="25" y="52"/>
-      <point x="15" y="63"/>
-      <point x="3" y="64" type="curve"/>
-      <point x="-13" y="66"/>
-      <point x="-24" y="51"/>
-      <point x="-35" y="42" type="curve"/>
-      <point x="-77" y="12"/>
-      <point x="-113" y="-30"/>
-      <point x="-113" y="-84" type="curve"/>
-      <point x="-113" y="-118"/>
-      <point x="-99" y="-160"/>
-      <point x="-67" y="-177" type="curve"/>
-      <point x="-59" y="-181"/>
-      <point x="-50" y="-181"/>
-      <point x="-42" y="-184" type="curve"/>
-      <point x="-37" y="-186"/>
-      <point x="-33" y="-188"/>
-      <point x="-27" y="-188" type="curve"/>
-      <point x="-11" y="-188"/>
-      <point x="-5" y="-180"/>
-      <point x="6" y="-171" type="curve"/>
-      <point x="17" y="-162"/>
-      <point x="28" y="-153"/>
-      <point x="29" y="-138" type="curve"/>
-      <point x="31" y="-117"/>
-      <point x="14" y="-108"/>
-      <point x="-4" y="-111" type="curve"/>
-      <point x="-12" y="-99"/>
-      <point x="-13" y="-81"/>
-      <point x="-13" y="-68" type="curve"/>
-      <point x="-13" y="-59"/>
-      <point x="-11" y="-52"/>
-      <point x="-10" y="-44" type="curve"/>
-      <point x="-9" y="-25"/>
-      <point x="-4" y="-9"/>
-      <point x="5" y="7" type="curve"/>
-      <point x="11" y="19"/>
-      <point x="25" y="25"/>
-      <point x="25" y="40" type="curve"/>
-    </contour>
-    <contour>
-      <point x="6" y="-142"/>
-      <point x="-5" y="-124"/>
-      <point x="1" y="-124" type="curve"/>
-      <point x="10" y="-125"/>
-      <point x="9" y="-140"/>
-      <point x="7" y="-145" type="curve"/>
+      <point x="22" y="29"/>
+      <point x="24" y="27"/>
+      <point x="25" y="37" type="curve"/>
+      <point x="26" y="49"/>
+      <point x="19" y="60"/>
+      <point x="7" y="64" type="curve"/>
+      <point x="-4" y="67"/>
+      <point x="-12" y="62"/>
+      <point x="-20" y="55" type="curve"/>
+      <point x="-40" y="40"/>
+      <point x="-60" y="24"/>
+      <point x="-76" y="5" type="curve"/>
+      <point x="-105" y="-29"/>
+      <point x="-121" y="-76"/>
+      <point x="-108" y="-120" type="curve"/>
+      <point x="-98" y="-154"/>
+      <point x="-72" y="-183"/>
+      <point x="-35" y="-184" type="curve"/>
+      <point x="-9" y="-184"/>
+      <point x="32" y="-166"/>
+      <point x="29" y="-134" type="curve"/>
+      <point x="27" y="-106"/>
+      <point x="-19" y="-99"/>
+      <point x="-22" y="-130" type="curve"/>
+      <point x="-23" y="-140"/>
+      <point x="-8" y="-163"/>
+      <point x="4" y="-151" type="curve"/>
+      <point x="15" y="-138"/>
+      <point x="-10" y="-135"/>
+      <point x="-5" y="-127" type="curve"/>
+      <point x="2" y="-116"/>
+      <point x="20" y="-143"/>
+      <point x="3" y="-147" type="curve"/>
+      <point x="-11" y="-149"/>
+      <point x="-8" y="-127"/>
+      <point x="-8" y="-119" type="curve"/>
+      <point x="-7" y="-109"/>
+      <point x="-10" y="-99"/>
+      <point x="-11" y="-89" type="curve"/>
+      <point x="-16" y="-63"/>
+      <point x="-13" y="-33"/>
+      <point x="-3" y="-9" type="curve"/>
+      <point x="2" y="3"/>
+      <point x="11" y="11"/>
+      <point x="17" y="22" type="curve"/>
     </contour>
   </outline>
 </glyph>

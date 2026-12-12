@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Lacute" format="2">
-  <advance width="606"/>
+  <advance width="617"/>
   <unicode hex="0139"/>
-  <anchor x="141" y="986" name="top"/>
-  <anchor x="325" y="0" name="bottom"/>
+  <anchor x="141" y="984" name="top"/>
+  <anchor x="326" y="0" name="bottom"/>
   <anchor x="536" y="0" name="ogonek"/>
   <outline>
     <component base="L"/>

@@ -1,7 +1,5 @@
 import numpy as np
 
-import fit
-
 BAND = 20
 LO, HI = -240, 1040
 TARGET = 90
@@ -10,8 +8,13 @@ LEFT = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,’”'\"-ÆŒæœ
 PUNCT = set(".,’”‘“'\"-")
 
 
+def bezier(c, t):
+    u = 1 - t
+    return u**3 * c[0] + 3 * u * u * t * c[1] + 3 * u * t * t * c[2] + t**3 * c[3]
+
+
 def profile(contours):
-    pts = np.array([fit.bezier([np.array(q, float) for q in seg], t) for c in contours for seg in c for t in np.linspace(0, 1, 12)])
+    pts = np.array([bezier([np.array(q, float) for q in seg], t) for c in contours for seg in c for t in np.linspace(0, 1, 12)])
     bands = np.arange(LO, HI, BAND)
     left = np.full(len(bands), np.nan)
     right = np.full(len(bands), np.nan)
@@ -33,7 +36,7 @@ def gap(a, b):
     return float(g.min())
 
 
-def kerning(glyphs):
+def kerning(glyphs, keep=None):
     prof = {}
     for name, g in glyphs.items():
         if g.mark or not g.contours or len(g.key) != 1 or g.key not in LEFT:
@@ -48,6 +51,9 @@ def kerning(glyphs):
             if gp is None:
                 continue
             k = int(round(max(-LIMIT, TARGET - gp) / 10) * 10)
-            if k <= -30:
+            if keep is not None:
+                if (a, b) in keep:
+                    pairs[(a, b)] = min(k, 0)
+            elif k <= -30:
                 pairs[(a, b)] = k
     return pairs

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotaccentcomb" format="2">
+  <unicode hex="0307"/>
+  <anchor x="0" y="455" name="_top"/>
+  <anchor x="0" y="666" name="top"/>
+  <outline>
+    <contour>
+      <point x="33" y="621"/>
+      <point x="18" y="636"/>
+      <point x="0" y="636" type="curve"/>
+      <point x="-18" y="636"/>
+      <point x="-33" y="621"/>
+      <point x="-33" y="603" type="curve"/>
+      <point x="-33" y="585"/>
+      <point x="-18" y="570"/>
+      <point x="0" y="570" type="curve"/>
+      <point x="18" y="570"/>
+      <point x="33" y="585"/>
+      <point x="33" y="603" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

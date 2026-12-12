@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ecaron" format="2">
-  <advance width="659"/>
+  <advance width="662"/>
   <unicode hex="011A"/>
-  <anchor x="365" y="990" name="top"/>
-  <anchor x="330" y="0" name="bottom"/>
-  <anchor x="501" y="0" name="ogonek"/>
+  <anchor x="362" y="994" name="top"/>
+  <anchor x="329" y="0" name="bottom"/>
+  <anchor x="503" y="0" name="ogonek"/>
   <outline>
     <component base="E"/>
-    <component base="caroncomb" xOffset="365" yOffset="253"/>
+    <component base="caroncomb" xOffset="362" yOffset="253"/>
   </outline>
 </glyph>

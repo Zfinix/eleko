@@ -2,8 +2,8 @@
 <glyph name="Yacute" format="2">
   <advance width="680"/>
   <unicode hex="00DD"/>
-  <anchor x="340" y="986" name="top"/>
-  <anchor x="350" y="0" name="bottom"/>
+  <anchor x="340" y="984" name="top"/>
+  <anchor x="348" y="0" name="bottom"/>
   <anchor x="352" y="0" name="ogonek"/>
   <outline>
     <component base="Y"/>

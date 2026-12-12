@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="macroncomb" format="2">
+  <unicode hex="0304"/>
+  <anchor x="0" y="455" name="_top"/>
+  <anchor x="0" y="706" name="top"/>
+  <outline>
+    <contour>
+      <point x="-146" y="626"/>
+      <point x="-146" y="630"/>
+      <point x="-153" y="621" type="curve"/>
+      <point x="-162" y="609"/>
+      <point x="-161" y="593"/>
+      <point x="-152" y="583" type="curve"/>
+      <point x="-142" y="573"/>
+      <point x="-132" y="574"/>
+      <point x="-120" y="574" type="curve"/>
+      <point x="-109" y="575"/>
+      <point x="-99" y="573"/>
+      <point x="-90" y="570" type="curve"/>
+      <point x="-65" y="560"/>
+      <point x="-46" y="547"/>
+      <point x="-18" y="549" type="curve"/>
+      <point x="33" y="553"/>
+      <point x="84" y="564"/>
+      <point x="132" y="579" type="curve"/>
+      <point x="150" y="585"/>
+      <point x="166" y="599"/>
+      <point x="158" y="620" type="curve"/>
+      <point x="150" y="639"/>
+      <point x="133" y="639"/>
+      <point x="116" y="637" type="curve"/>
+      <point x="75" y="633"/>
+      <point x="36" y="655"/>
+      <point x="-3" y="666" type="curve"/>
+      <point x="-40" y="676"/>
+      <point x="-70" y="663"/>
+      <point x="-102" y="646" type="curve"/>
+      <point x="-113" y="641"/>
+      <point x="-126" y="637"/>
+      <point x="-136" y="632" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

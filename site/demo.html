@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: "Eleko"; src: url("fonts/Eleko-Regular.ttf?v=24") format("truetype"); font-display: block; }
+@font-face { font-family: "Eleko"; src: url("fonts/Eleko.ttf?v=30") format("truetype"); font-weight: 300 800; font-display: block; }
 :root {
   --paper: #fbfaf7;
   --ink: #16161a;
@@ -82,7 +82,7 @@ footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex;
   <div class="hero">
     <h1 class="eleko">Eleko</h1>
     <div class="meta">
-      <div><b>Eleko</b>Regular, 1.000</div>
+      <div><b>Variable</b>Light 300 to ExtraBold 800</div>
       <div><b>505 glyphs</b>Latin and African Latin</div>
       <div><b>Display</b>Best from 48px up</div>
       <div><b>Drawn from</b>Nsibidi marks and adire cloth</div>
@@ -98,16 +98,19 @@ footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex;
       </div>
       <input type="range" id="size" min="32" max="240" value="120">
       <span class="size-out" id="sizeOut">120px</span>
+      <input type="range" id="weight" min="300" max="800" value="400">
+      <span class="size-out" id="weightOut">400</span>
     </div>
     <div id="tester" class="eleko" contenteditable="true" spellcheck="false">Cloth dyed in Abeokuta</div>
   </section>
 
   <section id="sizes" class="waterfall">
-    <p class="eleko" style="font-size:160px"><small>160</small>Ukara</p>
-    <p class="eleko" style="font-size:112px"><small>112</small>Indigo &amp; ochre</p>
-    <p class="eleko" style="font-size:80px"><small>80</small>Marks that carry meaning</p>
-    <p class="eleko" style="font-size:56px"><small>56</small>Every spiral starts with a single dot</p>
-    <p class="eleko" style="font-size:40px"><small>40</small>Calabar, Enugu, Lagos, Abeokuta, Ibadan, Owerri</p>
+    <p class="eleko" style="font-size:112px;font-weight:800"><small>800</small>Indigo &amp; ochre</p>
+    <p class="eleko" style="font-size:112px;font-weight:700"><small>700</small>Indigo &amp; ochre</p>
+    <p class="eleko" style="font-size:112px;font-weight:600"><small>600</small>Indigo &amp; ochre</p>
+    <p class="eleko" style="font-size:112px;font-weight:500"><small>500</small>Indigo &amp; ochre</p>
+    <p class="eleko" style="font-size:112px;font-weight:400"><small>400</small>Indigo &amp; ochre</p>
+    <p class="eleko" style="font-size:112px;font-weight:300"><small>300</small>Indigo &amp; ochre</p>
   </section>
 
   <section id="glyphs">
@@ -151,6 +154,11 @@ const size = document.getElementById("size");
 size.addEventListener("input", () => {
   tester.style.fontSize = size.value + "px";
   document.getElementById("sizeOut").textContent = size.value + "px";
+});
+const weight = document.getElementById("weight");
+weight.addEventListener("input", () => {
+  tester.style.fontWeight = weight.value;
+  document.getElementById("weightOut").textContent = weight.value;
 });
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));

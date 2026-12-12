@@ -1,9 +1,10 @@
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
-import pathops
+import vary
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build"
@@ -14,6 +15,7 @@ THIN = 0.38
 AXIS = math.radians(28)
 STEP = 4.0
 DOT = 46
+MASTERS = {"Light": 0.65, "Regular": 1.0, "ExtraBold": 1.5}
 
 
 def smoothstep(x):
@@ -115,7 +117,7 @@ def spiral(pts, r, turn, side, shrink):
     return out
 
 
-def widths(stroke, p):
+def widths(stroke, p, f=1.0):
     d = np.gradient(p, axis=0)
     theta = np.arctan2(d[:, 1], d[:, 0])
     contrast = THIN + (1 - THIN) * np.abs(np.sin(theta - AXIS))
@@ -132,44 +134,9 @@ def widths(stroke, p):
     if stroke.head:
         h = stroke.head_len
         lift *= 1 - 0.7 * smoothstep((h - s) / (0.55 * h))
-    return W * stroke.scale * contrast * f0 * f1 * lift / 2
-
-
-def circle(path, x, y, r):
-    k = 0.5523 * r
-    path.moveTo(x + r, y)
-    path.cubicTo(x + r, y + k, x + k, y + r, x, y + r)
-    path.cubicTo(x - k, y + r, x - r, y + k, x - r, y)
-    path.cubicTo(x - r, y - k, x - k, y - r, x, y - r)
-    path.cubicTo(x + k, y - r, x + r, y - k, x + r, y)
-    path.close()
-
-
-def polygon(path, pts):
-    area = sum(pts[i][0] * pts[i - 1][1] - pts[i - 1][0] * pts[i][1] for i in range(len(pts)))
-    if area > 0:
-        pts = pts[::-1]
-    path.moveTo(*pts[0])
-    for q in pts[1:]:
-        path.lineTo(*q)
-    path.close()
-
-
-def sweep(path, stroke):
-    p = stroke.centreline()
-    r = widths(stroke, p)
-    d = np.gradient(p, axis=0)
-    d /= np.hypot(d[:, 0], d[:, 1])[:, None]
-    n = np.stack([-d[:, 1], d[:, 0]], axis=1)
-    left = p + n * r[:, None]
-    right = p - n * r[:, None]
-    CH = 8
-    for i in range(0, len(p) - 1, CH):
-        j = min(i + CH, len(p) - 1)
-        ring = [tuple(q) for q in left[i:j + 1]] + [tuple(q) for q in right[i:j + 1][::-1]]
-        polygon(path, ring)
-        circle(path, p[i][0], p[i][1], r[i])
-    circle(path, p[-1][0], p[-1][1], r[-1])
+    if f > 1:
+        f = 1 + (f - 1) * np.clip((lift - 0.3) / 0.7, 0, 1) ** 2
+    return W * f * stroke.scale * contrast * f0 * f1 * lift / 2
 
 
 GLYPHS = {}
@@ -562,7 +529,8 @@ def _2(m):
 
 @glyph("3", 40, 40)
 def _3(m):
-    m.arc(210, 500, 180, 150, 150, -90, start=0.5, end=0.8).arc(210, 202, 205, 150, 90, -150).curl(52, 420, -1)
+    m.arc(210, 500, 180, 150, 150, -90, start=0.5, end=0.8)
+    m.arc(210, 202, 205, 150, 90, -150, start=0.8, end=0.5).curl(52, 420, -1)
 
 
 @glyph("4", 30, 30)
@@ -1427,63 +1395,35 @@ def _macronbelowcomb(m):
     m.stroke(-130, -100, start=0.5, end=0.5).c(-40, -76, 40, -116, 130, -94)
 
 
-def outline(m):
-    path = pathops.Path()
+def masters(m):
+    out = {name: [] for name in MASTERS}
     for s in m.strokes:
-        part = pathops.Path()
-        sweep(part, s)
-        part.simplify(fix_winding=True)
-        path = pathops.op(path, part, pathops.PathOp.UNION)
+        p = s.centreline()
+        rings = [vary.ring(p, widths(s, p, f)) for f in MASTERS.values()]
+        for name, segs in zip(MASTERS, vary.fit_joint(rings)):
+            out[name].append(segs)
     for x, y, r in m.dots:
-        dot = pathops.Path()
-        circle(dot, x, y, r)
-        path = pathops.op(path, dot, pathops.PathOp.UNION)
-    if m.post:
-        a, b, c, d, e, f = m.post
-        moved = pathops.Path()
-        pen = moved.getPen()
-        for verb, pts in path:
-            q = [(a * x + c * y + e, b * x + d * y + f) for x, y in pts]
-            if verb.name == "MOVE":
-                pen.moveTo(q[0])
-            elif verb.name == "LINE":
-                pen.lineTo(q[0])
-            elif verb.name == "CUBIC":
-                pen.curveTo(*q)
-            elif verb.name == "QUAD":
-                pen.qCurveTo(*q)
-            elif verb.name == "CLOSE":
-                pen.closePath()
-        moved.simplify(fix_winding=True)
-        path = moved
-    contours, cur = [], None
-    clean = pathops.Path()
-    for c in path.contours:
-        if abs(c.area) > 40:
-            c.draw(clean.getPen())
-    for verb, pts in clean:
-        name = verb.name
-        if name == "MOVE":
-            cur = [["M", list(pts[0])]]
-            contours.append(cur)
-        elif name == "LINE":
-            cur.append(["L", list(pts[0])])
-        elif name == "CUBIC":
-            cur.append(["C", [list(q) for q in pts]])
-        elif name == "QUAD":
-            cur.append(["Q", [list(q) for q in pts]])
-    return contours
+        for name, f in MASTERS.items():
+            out[name].append(vary.circle(x, y, r * f ** 0.8))
+    default = [vary.transform(c, m.post) for c in out["Regular"]]
+    flip = [vary.area(c) < 0 for c in default]
+    for name in MASTERS:
+        cs = [vary.transform(c, m.post) for c in out[name]]
+        out[name] = [[s.round(2).tolist() for s in (vary.reverse(c) if fl else c)] for c, fl in zip(cs, flip)]
+    return out
 
 
 def main():
     OUT.mkdir(exist_ok=True)
+    only = set(sys.argv[1:])
     data = {}
     for char, (lsb, rsb, fn) in GLYPHS.items():
+        if only and char not in only:
+            continue
         m = Mark()
         fn(m)
-        contours = outline(m)
-        data[char] = {"lsb": lsb, "rsb": rsb, "contours": contours}
-    (OUT / "outlines.json").write_text(json.dumps(data))
+        data[char] = {"lsb": lsb, "rsb": rsb, "masters": masters(m)}
+    (OUT / "masters.json").write_text(json.dumps(data))
 
 
 if __name__ == "__main__":

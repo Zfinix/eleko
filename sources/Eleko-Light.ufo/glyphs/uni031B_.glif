@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni031B" format="2">
+  <unicode hex="031B"/>
+  <anchor x="0" y="0" name="_horn"/>
+  <outline>
+    <contour>
+      <point x="-61" y="10"/>
+      <point x="-62" y="12"/>
+      <point x="-68" y="6" type="curve"/>
+      <point x="-75" y="-3"/>
+      <point x="-75" y="-16"/>
+      <point x="-68" y="-25" type="curve"/>
+      <point x="-59" y="-36"/>
+      <point x="-46" y="-33"/>
+      <point x="-34" y="-30" type="curve"/>
+      <point x="-2" y="-23"/>
+      <point x="27" y="-7"/>
+      <point x="55" y="10" type="curve"/>
+      <point x="87" y="30"/>
+      <point x="110" y="59"/>
+      <point x="122" y="95" type="curve"/>
+      <point x="128" y="112"/>
+      <point x="141" y="147"/>
+      <point x="130" y="163" type="curve"/>
+      <point x="124" y="173"/>
+      <point x="111" y="177"/>
+      <point x="100" y="172" type="curve"/>
+      <point x="87" y="167"/>
+      <point x="86" y="154"/>
+      <point x="84" y="142" type="curve"/>
+      <point x="80" y="109"/>
+      <point x="68" y="77"/>
+      <point x="47" y="52" type="curve"/>
+      <point x="30" y="32"/>
+      <point x="10" y="22"/>
+      <point x="-16" y="18" type="curve"/>
+      <point x="-27" y="16"/>
+      <point x="-43" y="18"/>
+      <point x="-54" y="13" type="curve"/>
+    </contour>
+    <contour>
+      <point x="143" y="168"/>
+      <point x="128" y="183"/>
+      <point x="110" y="183" type="curve"/>
+      <point x="92" y="183"/>
+      <point x="77" y="168"/>
+      <point x="77" y="150" type="curve"/>
+      <point x="77" y="132"/>
+      <point x="92" y="117"/>
+      <point x="110" y="117" type="curve"/>
+      <point x="128" y="117"/>
+      <point x="143" y="132"/>
+      <point x="143" y="150" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gcommaaccent" format="2">
-  <advance width="748"/>
+  <advance width="750"/>
   <unicode hex="0122"/>
-  <anchor x="368" y="708" name="top"/>
-  <anchor x="352" y="0" name="bottom"/>
-  <anchor x="544" y="0" name="ogonek"/>
+  <anchor x="370" y="708" name="top"/>
+  <anchor x="359" y="0" name="bottom"/>
+  <anchor x="553" y="0" name="ogonek"/>
   <outline>
     <component base="G"/>
-    <component base="commaaccentcomb" xOffset="352"/>
+    <component base="commaaccentcomb" xOffset="359"/>
   </outline>
 </glyph>

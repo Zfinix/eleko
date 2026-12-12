@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ringcomb" format="2">
+  <unicode hex="030A"/>
+  <anchor x="0" y="455" name="_top"/>
+  <anchor x="0" y="742" name="top"/>
+  <outline>
+    <contour>
+      <point x="2" y="668"/>
+      <point x="7" y="673"/>
+      <point x="6" y="683" type="curve"/>
+      <point x="4" y="697"/>
+      <point x="-9" y="698"/>
+      <point x="-20" y="695" type="curve"/>
+      <point x="-41" y="690"/>
+      <point x="-64" y="683"/>
+      <point x="-83" y="671" type="curve"/>
+      <point x="-120" y="648"/>
+      <point x="-124" y="606"/>
+      <point x="-107" y="568" type="curve"/>
+      <point x="-85" y="522"/>
+      <point x="-34" y="490"/>
+      <point x="14" y="514" type="curve"/>
+      <point x="33" y="524"/>
+      <point x="51" y="536"/>
+      <point x="68" y="547" type="curve"/>
+      <point x="100" y="568"/>
+      <point x="117" y="603"/>
+      <point x="105" y="641" type="curve"/>
+      <point x="90" y="690"/>
+      <point x="34" y="712"/>
+      <point x="-12" y="694" type="curve"/>
+      <point x="-22" y="690"/>
+      <point x="-53" y="677"/>
+      <point x="-52" y="664" type="curve"/>
+      <point x="-51" y="650"/>
+      <point x="-37" y="657"/>
+      <point x="-31" y="661" type="curve"/>
+      <point x="-4" y="675"/>
+      <point x="25" y="651"/>
+      <point x="16" y="623" type="curve"/>
+      <point x="14" y="614"/>
+      <point x="23" y="601"/>
+      <point x="15" y="594" type="curve"/>
+      <point x="5" y="585"/>
+      <point x="1" y="608"/>
+      <point x="-3" y="612" type="curve"/>
+      <point x="-4" y="614"/>
+      <point x="-6" y="617"/>
+      <point x="-7" y="618" type="curve"/>
+      <point x="-15" y="625"/>
+      <point x="-23" y="630"/>
+      <point x="-25" y="641" type="curve"/>
+      <point x="-26" y="656"/>
+      <point x="-15" y="658"/>
+      <point x="-6" y="664" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

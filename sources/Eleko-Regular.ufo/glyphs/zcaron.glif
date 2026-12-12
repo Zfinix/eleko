@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zcaron" format="2">
-  <advance width="502"/>
+  <advance width="486"/>
   <unicode hex="017E"/>
-  <anchor x="254" y="757" name="top"/>
-  <anchor x="256" y="0" name="bottom"/>
-  <anchor x="437" y="0" name="ogonek"/>
+  <anchor x="219" y="761" name="top"/>
+  <anchor x="254" y="0" name="bottom"/>
+  <anchor x="418" y="0" name="ogonek"/>
   <outline>
     <component base="z"/>
-    <component base="caroncomb" xOffset="254" yOffset="20"/>
+    <component base="caroncomb" xOffset="219" yOffset="20"/>
   </outline>
 </glyph>

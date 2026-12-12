@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="wdieresis" format="2">
-  <advance width="688"/>
+  <advance width="699"/>
   <unicode hex="1E85"/>
-  <anchor x="344" y="697" name="top"/>
-  <anchor x="339" y="0" name="bottom"/>
-  <anchor x="530" y="0" name="ogonek"/>
+  <anchor x="347" y="697" name="top"/>
+  <anchor x="340" y="0" name="bottom"/>
+  <anchor x="536" y="0" name="ogonek"/>
   <outline>
     <component base="w"/>
-    <component base="dieresiscomb" xOffset="344" yOffset="20"/>
+    <component base="dieresiscomb" xOffset="347" yOffset="20"/>
   </outline>
 </glyph>

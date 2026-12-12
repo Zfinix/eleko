@@ -2,11 +2,11 @@
 <glyph name="uni0156" format="2">
   <advance width="687"/>
   <unicode hex="0156"/>
-  <anchor x="309" y="708" name="top"/>
-  <anchor x="375" y="0" name="bottom"/>
+  <anchor x="312" y="708" name="top"/>
+  <anchor x="377" y="0" name="bottom"/>
   <anchor x="627" y="0" name="ogonek"/>
   <outline>
     <component base="R"/>
-    <component base="commaaccentcomb" xOffset="375"/>
+    <component base="commaaccentcomb" xOffset="377"/>
   </outline>
 </glyph>

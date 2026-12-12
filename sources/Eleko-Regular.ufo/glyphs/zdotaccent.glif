@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zdotaccent" format="2">
-  <advance width="502"/>
+  <advance width="486"/>
   <unicode hex="017C"/>
-  <anchor x="254" y="699" name="top"/>
-  <anchor x="256" y="0" name="bottom"/>
-  <anchor x="437" y="0" name="ogonek"/>
+  <anchor x="219" y="699" name="top"/>
+  <anchor x="254" y="0" name="bottom"/>
+  <anchor x="418" y="0" name="ogonek"/>
   <outline>
     <component base="z"/>
-    <component base="dotaccentcomb" xOffset="254" yOffset="20"/>
+    <component base="dotaccentcomb" xOffset="219" yOffset="20"/>
   </outline>
 </glyph>
