@@ -1084,6 +1084,22 @@ def line():
     camera((1.6, -5.2, 1.5), (0.0, 0.3, 1.3), lens=40, fstop=8)
 
 
+def soft_fold(name, art, size, z, loc, rz, thick=0.022, colliders=()):
+    w, d = size
+    core = box(f"{name}-core", (w - 0.03, d - 0.03, thick - 0.004), (loc[0], loc[1], z + (thick - 0.004) / 2), material(f"{name}-core-mat", (0.2, 0.2, 0.2), 0.9), bevel=0.004, rot=(0, 0, rz))
+    core.hide_render = True
+    core.modifiers.new("collision", "COLLISION")
+    core.collision.thickness_outer = 0.0025
+    core.collision.cloth_friction = 15
+    sheet = drape_cloth(f"{name}-sheet", fabric(f"{name}-cloth", art, (w * 3.0, d * 3.0), glow=0.0, sheen=0.3), (w + 0.03, d + 0.03), (loc[0], loc[1], z + thick + 0.006), (0, 0, rz), subdiv=(48, 40), frames=45, colliders=list(colliders) + [core])
+    cl = sheet.modifiers["cloth"]
+    cl.settings.bending_stiffness = 1.2
+    cl.settings.mass = 0.08
+    cl.collision_settings.collision_quality = 4
+    sheet.modifiers["solid"].thickness = 0.0025
+    return core
+
+
 def stack():
     scene = reset()
     scene.cycles.samples = 48 if QUALITY == "draft" else 512
@@ -1092,25 +1108,25 @@ def stack():
     scene.view_settings.exposure = -0.5
     plane("floor", (6, 6), (0, 0, 0), mottled("floor", lin("#7a4b30"), lin("#6d4029"), 0.9, 2, (700, 0.02)))
     plane("wall", (6, 3), (0, 0.7, 1.5), mottled("wall", lin("#8a5a3c"), lin("#7d5034"), 0.95, 2, (900, 0.02)), rot=(90, 0, 0))
-    bench = pbr("bench", "wood_table_001", "4k", (0.8, 0.4), 1.0, 0.8, 0.15, 0.0)
+    bench = pbr("bench", "wood_table_001", "4k", (0.8, 0.4), 1.6, 0.8, 0.15, 0.0)
     top = box("bench-top", (1.1, 0.4, 0.05), (0, 0.1, 0.42), bench, bevel=0.006)
-    for x in (-0.48, 0.48):
-        box(f"leg{x}", (0.06, 0.34, 0.4), (x, 0.1, 0.2), bench, bevel=0.004)
+    top.modifiers.new("collision", "COLLISION")
+    top.collision.thickness_outer = 0.003
+    for x, nm in ((-0.48, "l"), (0.48, "r")):
+        box(f"leg-{nm}", (0.06, 0.34, 0.4), (x, 0.1, 0.2), bench, bevel=0.004)
+    cores = []
     arts = ["pattern-oniko", "vec-tones", "pattern-aso-oke", "vec-rings", "pattern-akwete", "vec-starch"]
-    rots = (-4, 3, -1, 5, -3, 2)
     z = 0.445
     for i, art in enumerate(arts):
-        folded(f"s{i}", art, (0.38, 0.28), (-0.25 + (-1) ** i * 0.008, 0.11 + (-1) ** i * 0.006, z), rots[i], seed=i + 1)
+        cores.append(soft_fold(f"s{i}", art, (0.38, 0.28), z, (-0.25 + (-1) ** i * 0.008, 0.11 + (-1) ** i * 0.006), math.radians((-4, 3, -1, 5, -3, 2)[i])))
         z += 0.024
     arts2 = ["vec-seeds", "pattern-eleko-grid", "vec-blocks"]
     z2 = 0.445
     for i, art in enumerate(arts2):
-        folded(f"t{i}", art, (0.38, 0.28), (0.22, 0.13, z2), (7, -3, 4)[i], seed=i + 11)
+        cores.append(soft_fold(f"t{i}", art, (0.38, 0.28), z2, (0.2, 0.13), math.radians((7, -3, 4)[i])))
         z2 += 0.024
-    colliders = [top] + [o for o in bpy.data.objects if o.name.startswith(("s", "t")) and "-layer" in o.name]
-    drape_cloth("open", fabric("open-cloth", "pattern-alabere", (2.2, 1.6), glow=0.0, sheen=0.35), (0.5, 0.75), (0.42, -0.04, 0.5), (0, 0, 8), subdiv=(60, 90), colliders=colliders)
-    simulate(70)
-    card("tag2", "tag-indigo", (0.05, 0.09), 0.0006, (-0.23, 0.07, z + 0.002), (0, 0, 18), STARCH)
+    simulate(50)
+    card("tag2", "tag-indigo", (0.05, 0.09), 0.0006, (-0.23, 0.07, z + 0.006), (0, 0, 18), STARCH)
     area((-1.0, -0.8, 1.6), (40, -35, -35), 1.8, 280, (1.0, 0.93, 0.84))
     area((1.1, -0.5, 0.9), (60, 0, 65), 1.0, 50, (0.95, 0.96, 1.0))
     hdri(TEX / "photo_studio_loft_hall_2k.hdr", 0.3, 0)
