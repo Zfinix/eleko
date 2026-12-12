@@ -962,7 +962,7 @@ def billboard():
     board = empty("board", (0, 0, 9.0), (90, 0, 0))
     box("board-back", (w + 0.36, h + 0.36, 0.22), (0, 0, -0.12), dark, bevel=0.01, parent=board)
     plane("board-face", (w, h), (0, 0, 0.001), vinyl, parent=board)
-    art("board-art", "billboard", ("white", "white"), (w, h), board, z=0.003)
+    art("board-art", "billboard", ("white",), (w, h), board, z=0.003)
     for x in range(-5, 6, 2):
         box(f"rib-{x}", (0.12, h + 0.2, 0.3), (x, 0, -0.38), galv, parent=board)
     for y in (-1.4, 0, 1.4):
