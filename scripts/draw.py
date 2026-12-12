@@ -1249,8 +1249,8 @@ def _gstroke(m):
 @glyph("\u20A6", 50, 50)
 def _naira(m):
     _N(m)
-    hbar(m, -70, 520, 420)
-    hbar(m, -70, 520, 290)
+    for y in (470, 230):
+        m.stroke(-90, y, start=0.6, end=0.6, scale=0.4).c(130, y + 12, 330, y - 12, 540, y + 4)
 
 
 @glyph("\u20B9", 40, 40)
