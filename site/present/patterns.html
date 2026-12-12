@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleko patterns</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Eleko"; src: url("../fonts/Eleko.ttf?v=52") format("truetype"); font-weight: 300 800; font-display: block; }
+:root { --indigo: #1f2a66; --deep: #131a44; --starch: #f2e9d4; --paper: #faf5ea; --camwood: #b5452b; --ochre: #dba23a; --pale: #c8cce4; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fbfaf7; color: #16161a; font: 400 14px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+header { max-width: 1400px; margin: 0 auto; padding: 64px 24px 40px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+h1 { font: 700 64px/1 "Eleko"; color: var(--indigo); }
+header p { color: #6b6b6b; max-width: 52ch; }
+main { max-width: 1400px; margin: 0 auto; padding: 0 24px 56px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+figure { display: flex; flex-direction: column; gap: 10px; }
+figcaption { display: flex; justify-content: space-between; color: #6b6b6b; }
+figcaption b { color: #16161a; font-weight: 500; }
+.tile { width: 100%; aspect-ratio: 1; overflow: hidden; position: relative; }
+.tile svg { width: 100%; height: 100%; display: block; }
+.group { max-width: 1400px; margin: 0 auto; padding: 8px 24px 20px; font: 500 15px/1 Inter, sans-serif; color: #16161a; }
+body.capture header, body.capture figcaption, body.capture .group { display: none; }
+body.capture main { display: block; padding: 0; max-width: none; }
+body.capture figure { width: 1200px; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Patterns</h1>
+  <p>Cloth patterns follow how Nigerian cloth is made: tied and stitched resist, starch painted by hand, strip woven aso oke and akwete. Mark patterns are cleaner repeats built from Eleko's own marks. All are original designs in the adire palette.</p>
+</header>
+<h2 class="group">Cloth</h2>
+<main id="cloth"></main>
+<h2 class="group">Marks</h2>
+<main id="grid"></main>
+<script>
+const C = { indigo: "#1f2a66", deep: "#131a44", starch: "#f2e9d4", paper: "#faf5ea", camwood: "#b5452b", ochre: "#dba23a", pale: "#c8cce4" };
+const spiral = (cx, cy, r, turns, rot, f, w) => {
+  let d = "";
+  const n = 90;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, a = rot + t * turns * Math.PI * 2, rr = 5 + (r - 5) * t;
+    d += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1);
+  }
+  return `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${w * 0.9}" fill="${f}"/>`;
+};
+const text = (x, y, s, size, weight, fill, extra = "") => `<text x="${x}" y="${y}" font-family="Eleko" font-weight="${weight}" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${s}</text>`;
+const patterns = [
+  { id: "rings", name: "Rings", note: "Indigo, starch", bg: C.indigo, unit: 150, body: (u, f) => `
+      <circle cx="75" cy="75" r="46" fill="none" stroke="${f}" stroke-width="8"/>
+      <circle cx="75" cy="75" r="23" fill="none" stroke="${f}" stroke-width="6"/>
+      <circle cx="75" cy="75" r="7" fill="${f}"/>
+      <circle cx="0" cy="0" r="6" fill="${f}"/><circle cx="150" cy="0" r="6" fill="${f}"/><circle cx="0" cy="150" r="6" fill="${f}"/><circle cx="150" cy="150" r="6" fill="${f}"/>`, fg: C.pale },
+  { id: "seeds", name: "Seed dots", note: "Camwood, starch", bg: C.camwood, unit: 100, body: (u, f) => `
+      <circle cx="25" cy="25" r="10" fill="${f}"/><circle cx="75" cy="75" r="10" fill="${f}"/>
+      <circle cx="75" cy="25" r="4" fill="${f}"/><circle cx="25" cy="75" r="4" fill="${f}"/>`, fg: C.starch },
+  { id: "spirals", name: "Spirals", note: "Ochre, indigo", bg: C.ochre, unit: 200, body: (u, f) => spiral(50, 50, 36, 2.2, 0, f, 7) + spiral(150, 150, 36, 2.2, Math.PI, f, 7), fg: C.indigo },
+  { id: "starch", name: "Starch lines", note: "Indigo, starch", bg: C.indigo, unit: 120, body: (u, f) => `
+      <path d="M0 30 C 30 14, 60 46, 90 30 S 120 14, 120 30" fill="none" stroke="${f}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M0 90 C 30 74, 60 106, 90 90 S 120 74, 120 90" fill="none" stroke="${f}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="5" fill="${f}"/>`, fg: C.starch },
+  { id: "wordmark", name: "Wordmark", note: "Starch, camwood", bg: C.starch, unit: 300, body: (u, f) => text(150, 95, "Eleko", 64, 800, f) + text(0, 245, "Eleko", 64, 300, f) + text(300, 245, "Eleko", 64, 300, f), fg: C.camwood },
+  { id: "blocks", name: "Letter blocks", note: "Indigo, ochre", bg: C.deep, unit: 200, body: (u, f) => text(55, 80, "a", 76, 500, f) + text(145, 80, "a", 76, 500, f, `transform="rotate(90 145 55)"`) + text(55, 170, "a", 76, 500, f, `transform="rotate(270 55 145)"`) + text(145, 170, "a", 76, 500, f, `transform="rotate(180 145 145)"`), fg: C.ochre },
+  { id: "crosses", name: "Brush cross", note: "Starch, indigo", bg: C.paper, unit: 150, body: (u, f) => text(75, 118, "×", 124, 700, f) + `<circle cx="0" cy="0" r="7" fill="${f}"/><circle cx="150" cy="0" r="7" fill="${f}"/><circle cx="0" cy="150" r="7" fill="${f}"/><circle cx="150" cy="150" r="7" fill="${f}"/>`, fg: C.indigo },
+  { id: "tones", name: "Tone marks", note: "Camwood, ochre", bg: C.camwood, unit: 200, body: (u, f) => text(55, 125, "ẹ́", 96, 600, f) + text(150, 80, "ọ̀", 70, 300, f) + text(148, 180, "ụ́", 70, 800, f), fg: C.ochre },
+];
+const grid = document.getElementById("grid");
+const size = new URLSearchParams(location.search).has("capture") ? 1200 : 600;
+if (size === 1200) document.body.classList.add("capture");
+for (const p of patterns) {
+  const fig = document.createElement("figure");
+  fig.id = "pattern-" + p.id;
+  fig.innerHTML = `<div class="tile"><svg viewBox="0 0 ${size} ${size}"><defs><pattern id="p-${p.id}" width="${p.unit * size / 600}" height="${p.unit * size / 600}" patternUnits="userSpaceOnUse"><g transform="scale(${size / 600})">${p.body(p.unit, p.fg)}</g></pattern></defs><rect width="${size}" height="${size}" fill="${p.bg}"/><rect width="${size}" height="${size}" fill="url(#p-${p.id})"/></svg></div><figcaption><b>${p.name}</b><span>${p.note}</span></figcaption>`;
+  grid.appendChild(fig);
+}
+
+const S = size;
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const I = { ground: "#1d2654", dark: "#10163a", pale: "#a9b6db", light: "#dde3f1" };
+const fx = (id, disp = 6, blur = 0.6) => `
+  <filter id="dye-${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" stitchTiles="stitch" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${disp}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="${blur}"/></filter>
+  <filter id="mottle-${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="4" seed="11" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.05  0 0 0 0 0.16  1.6 0 0 0 -0.62"/></filter>
+  <filter id="crack-${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.16  0 0 0 0 0.36  -9 0 0 0 0.75"/></filter>
+  <pattern id="weave-${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#fff" opacity=".05"/><rect width="2" height="4" fill="#000" opacity=".06"/></pattern>`;
+const cloth = (id, body, opts = {}) => {
+  const ground = opts.ground || I.ground;
+  return `<svg viewBox="0 0 600 600" width="${S}" height="${S}"><defs>${fx(id, opts.disp, opts.blur)}</defs>
+    <rect width="600" height="600" fill="${ground}"/>
+    ${opts.mottle === false ? "" : `<rect width="600" height="600" filter="url(#mottle-${id})"/>`}
+    <g filter="url(#dye-${id})">${body}</g>
+    ${opts.crack ? `<rect width="600" height="600" filter="url(#crack-${id})" opacity=".55"/>` : ""}
+    <rect width="600" height="600" fill="url(#weave-${id})"/></svg>`;
+};
+const ring = (cx, cy, r, w, c, o = 1) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+const clothPatterns = [
+  { id: "oniko", name: "Oniko circles", note: "Tied resist, indigo", svg: () => { let b = ""; for (let y = 75; y < 600; y += 150) for (let x = 75; x < 600; x += 150) { b += ring(x, y, 52, 10, I.pale, .85) + ring(x, y, 34, 7, I.light, .9) + ring(x, y, 18, 6, I.pale) + `<circle cx="${x}" cy="${y}" r="7" fill="${I.light}"/>`; for (let a = 0; a < 8; a++) { const t = a * Math.PI / 4; b += `<line x1="${x + 58 * Math.cos(t)}" y1="${y + 58 * Math.sin(t)}" x2="${x + 70 * Math.cos(t)}" y2="${y + 70 * Math.sin(t)}" stroke="${I.pale}" stroke-width="3" opacity=".7"/>`; } } return cloth("oniko", b, { disp: 9, blur: 1.6 }); } },
+  { id: "alabere", name: "Alabere stitches", note: "Stitched resist, indigo", svg: () => { let b = ""; for (let y = 15, i = 0; y < 600; y += 30, i++) { if (i % 4 === 3) { let d = "M0 " + y; for (let x = 0; x <= 600; x += 25) d += ` L${x} ${y + (x / 25 % 2 ? -9 : 9)}`; b += `<path d="${d}" fill="none" stroke="${I.light}" stroke-width="4" stroke-dasharray="7 6"/>`; } else b += `<line x1="0" y1="${y}" x2="600" y2="${y}" stroke="${i % 2 ? I.pale : I.light}" stroke-width="${i % 2 ? 3 : 5}" stroke-dasharray="${i % 2 ? "4 7" : "9 6"}"/>`; } return cloth("alabere", b, { disp: 3, blur: 0.8 }); } },
+  { id: "eleko-grid", name: "Eleko grid", note: "Starch painted, indigo", svg: () => {
+      const P = (x, y, k) => {
+        const c = I.light, cx = x + 100, cy = y + 100;
+        const m = [
+          () => spiral(cx, cy, 62, 2.6, 0, c, 9),
+          () => { let o = ""; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) o += `<circle cx="${x + 40 + i * 40}" cy="${y + 40 + j * 40}" r="${(i + j) % 2 ? 6 : 11}" fill="${c}"/>`; return o; },
+          () => text(cx, cy + 52, "×", 150, 700, c),
+          () => ring(cx, cy, 66, 9, c) + ring(cx, cy, 40, 9, c) + `<circle cx="${cx}" cy="${cy}" r="13" fill="${c}"/>`,
+          () => { let o = ""; for (let i = 0; i < 5; i++) o += `<path d="M${x + 25} ${y + 40 + i * 30} C ${x + 70} ${y + 20 + i * 30}, ${x + 130} ${y + 60 + i * 30}, ${x + 175} ${y + 40 + i * 30}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`; return o; },
+          () => text(cx, cy + 44, "a", 150, 600, c),
+          () => `<path d="M${cx} ${y + 28} C ${cx + 70} ${cy - 20}, ${cx + 70} ${cy + 20}, ${cx} ${y + 172} C ${cx - 70} ${cy + 20}, ${cx - 70} ${cy - 20}, ${cx} ${y + 28} Z" fill="none" stroke="${c}" stroke-width="9"/><line x1="${cx}" y1="${y + 40}" x2="${cx}" y2="${y + 160}" stroke="${c}" stroke-width="6"/>`,
+          () => { let o = ""; for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6; o += `<circle cx="${cx + 58 * Math.cos(t)}" cy="${cy + 58 * Math.sin(t)}" r="9" fill="${c}"/>`; } return o + `<circle cx="${cx}" cy="${cy}" r="20" fill="${c}"/>`; },
+          () => { let o = ""; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) o += `<rect x="${x + 22 + i * 39}" y="${y + 22 + j * 39}" width="39" height="39" fill="${c}"/>`; return o; },
+        ];
+        return m[k]();
+      };
+      let b = "";
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) b += P(i * 200, j * 200, (j * 3 + i) % 9);
+      for (let v = 0; v <= 600; v += 200) b += `<line x1="${v}" y1="0" x2="${v}" y2="600" stroke="${I.pale}" stroke-width="5"/><line x1="0" y1="${v}" x2="600" y2="${v}" stroke="${I.pale}" stroke-width="5"/><line x1="${v + 9}" y1="0" x2="${v + 9}" y2="600" stroke="${I.pale}" stroke-width="2"/><line x1="0" y1="${v + 9}" x2="600" y2="${v + 9}" stroke="${I.pale}" stroke-width="2"/>`;
+      return cloth("eleko-grid", b, { disp: 6, blur: 0.7, crack: true });
+    } },
+  { id: "fold", name: "Fold stripes", note: "Folded resist, indigo", svg: () => { let b = ""; for (let i = -4; i < 8; i++) b += `<rect x="${i * 100}" y="-200" width="34" height="1000" fill="${I.light}" transform="rotate(35 300 300)" opacity=".9"/><rect x="${i * 100 + 52}" y="-200" width="10" height="1000" fill="${I.pale}" transform="rotate(35 300 300)" opacity=".7"/>`; return cloth("fold", b, { disp: 22, blur: 4 }); } },
+  { id: "bands", name: "Border bands", note: "Starch painted, indigo", svg: () => {
+      const c = I.light; let b = "";
+      for (let x = 15; x < 600; x += 30) b += `<circle cx="${x}" cy="40" r="8" fill="${c}"/>`;
+      let z = "M0 120"; for (let x = 0; x <= 600; x += 30) z += ` L${x} ${x / 30 % 2 ? 96 : 144}`; b += `<path d="${z}" fill="none" stroke="${c}" stroke-width="8"/>`;
+      for (let x = 50; x < 600; x += 100) b += spiral(x, 230, 34, 2.2, 0, c, 6);
+      b += `<rect x="0" y="292" width="600" height="8" fill="${c}"/><rect x="0" y="420" width="600" height="8" fill="${c}"/>`;
+      for (let x = 75; x < 600; x += 150) b += text(x, 384, "Eleko", 60, 700, c);
+      for (let x = 10; x < 600; x += 20) b += `<rect x="${x}" y="468" width="8" height="40" fill="${c}"/>`;
+      for (let x = 25; x < 600; x += 50) b += text(x, 590, "×", 60, 600, c);
+      return cloth("bands", b, { disp: 5, blur: 0.7, crack: true });
+    } },
+  { id: "aso-oke", name: "Aso oke strips", note: "Strip woven, camwood", svg: () => {
+      const colors = ["#b5452b", "#dba23a", "#1f2a66", "#f2e9d4", "#7a2a1c"]; let b = "";
+      for (let s = 0; s < 8; s++) {
+        const x = s * 75;
+        b += `<rect x="${x}" y="0" width="75" height="600" fill="${s % 2 ? "#b5452b" : "#a63d26"}"/>`;
+        for (let y = 0; y < 600; y += 40) {
+          const k = (s + y / 40) % 5;
+          b += `<rect x="${x}" y="${y + 6}" width="75" height="${k % 2 ? 6 : 12}" fill="${colors[k]}" opacity=".9"/>`;
+          b += `<rect x="${x}" y="${y + 26}" width="75" height="2" fill="#e8c77a" opacity=".8"/>`;
+        }
+        for (let y = 20; y < 600; y += 40) for (let h = 0; h < 3; h++) b += `<rect x="${x + 16 + h * 20}" y="${y}" width="4" height="4" fill="#2a120c"/>`;
+        b += `<rect x="${x}" y="0" width="2" height="600" fill="#2a120c" opacity=".6"/>`;
+      }
+      return cloth("aso-oke", b, { ground: "#a63d26", mottle: false, disp: 1, blur: 0.3 });
+    } },
+  { id: "akwete", name: "Akwete weave", note: "Woven, starch and camwood", svg: () => {
+      const c = "#b5452b", d = "#1f2a66"; let b = "";
+      const cell = 12;
+      for (let j = 0; j < 50; j++) for (let i = 0; i < 50; i++) {
+        const u = i % 10, v = j % 10, dd = Math.abs(u - 4.5) + Math.abs(v - 4.5);
+        let col = null;
+        if (dd < 2) col = d; else if (dd >= 3 && dd < 4) col = c; else if (j % 10 === 0) col = "#dba23a";
+        if (col) b += `<rect x="${i * cell}" y="${j * cell}" width="${cell}" height="${cell}" fill="${col}"/>`;
+      }
+      return cloth("akwete", b, { ground: "#efe4cc", mottle: false, disp: 1.5, blur: 0.3 });
+    } },
+  { id: "indigo", name: "Plain indigo", note: "Hand dyed, for linings", svg: () => cloth("indigo", "", { disp: 0, blur: 0 }) },
+];
+const clothGrid = document.getElementById("cloth");
+for (const p of clothPatterns) {
+  const fig = document.createElement("figure");
+  fig.id = "pattern-" + p.id;
+  fig.innerHTML = `<div class="tile">${p.svg()}</div><figcaption><b>${p.name}</b><span>${p.note}</span></figcaption>`;
+  clothGrid.appendChild(fig);
+}
+</script>
+</body>
+</html>

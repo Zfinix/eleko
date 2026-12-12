@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleko vector patterns</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Eleko"; src: url("../fonts/Eleko.ttf?v=52") format("truetype"); font-weight: 300 800; font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fbfaf7; color: #16161a; font: 400 14px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+header { max-width: 1400px; margin: 0 auto; padding: 64px 24px 40px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+h1 { font: 700 64px/1 "Eleko"; color: #b5452b; }
+header p { color: #6b6b6b; max-width: 52ch; }
+main { max-width: 1400px; margin: 0 auto; padding: 0 24px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+figure { display: flex; flex-direction: column; gap: 10px; }
+.tile { width: 100%; aspect-ratio: 1; background-size: 50% 50%; background-repeat: repeat; }
+figcaption { display: flex; justify-content: space-between; color: #6b6b6b; }
+figcaption b { color: #16161a; font-weight: 500; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vector patterns</h1>
+  <p>Twelve seamless repeats drawn as vectors, with every colour on its own layer. Each tile here repeats twice each way, so any seam would show. These are the files Blender builds geometry from.</p>
+</header>
+<main>
+<script>
+const items = [["rings", "Rings", "Pink, red, indigo, ochre"], ["seeds", "Seed dots", "Red, pink, starch"], ["spirals", "Spirals", "Ochre, red, indigo"], ["starch", "Starch lines", "Indigo, pink, ochre"], ["crosses", "Brush cross", "Starch, red, pink"], ["wordmark", "Wordmark", "Pink, red, indigo"], ["tones", "Tone marks", "Cocoa, pink, ochre"], ["blocks", "Letter blocks", "Green, pink, ochre"], ["oniko", "Oniko circles", "Indigo, pink, starch"], ["alabere", "Alabere stitches", "Red, starch, pink"], ["eleko-grid", "Eleko grid", "Cocoa, ochre, pink"], ["bands", "Border bands", "Pink, red, indigo, green"]];
+document.write(items.map(([id, name, note]) => `<figure><div class="tile" style="background-image:url(vectors/${id}.svg)"></div><figcaption><b>${name}</b><span>${note}</span></figcaption></figure>`).join(""));
+</script>
+</main>
+</body>
+</html>

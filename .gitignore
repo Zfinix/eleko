@@ -7,3 +7,4 @@ presentation/renders/
 presentation/slides/
 presentation/*.png
 .venv-gf/
+presentation/textures/
