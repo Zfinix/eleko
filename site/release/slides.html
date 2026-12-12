@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eleko release slides</title>
+<style>
+@font-face { font-family: "Eleko"; src: url("../fonts/Eleko.ttf?v=41") format("truetype"); font-weight: 300 800; font-display: block; }
+:root { --indigo: #1f2a66; --deep: #131a44; --starch: #f2e9d4; --paper: #faf5ea; --camwood: #b5452b; --ochre: #dba23a; --night: #141418; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #ddd; font-family: "Eleko"; font-weight: 500; }
+.slide { width: 1400px; height: 940px; position: relative; overflow: hidden; margin: 0 auto 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.caps { text-transform: uppercase; letter-spacing: .01em; }
+
+#hero { background: var(--camwood); color: var(--starch); }
+#hero .x { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 1500px; line-height: 1; color: var(--ochre); font-weight: 800; }
+#hero .top, #hero .bottom { position: absolute; left: 0; right: 0; font-size: 44px; line-height: 1.08; font-weight: 700; }
+#hero .top { top: 70px; }
+#hero .bottom { bottom: 74px; }
+#hero h1 { position: relative; font-size: 330px; line-height: .9; font-weight: 800; }
+
+#about { background: var(--starch); color: var(--camwood); padding: 0 130px; }
+#about p { font-size: 46px; line-height: 1.32; font-weight: 600; }
+#about p + p { margin-top: 44px; }
+
+.split { flex-direction: row; }
+.split > div { flex: 1 1 50%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.frame { background: var(--indigo); padding: 46px; }
+.frame > span { width: 100%; height: 100%; background: var(--night); display: grid; place-items: center; color: var(--ochre); font-weight: 700; font-size: 560px; line-height: 1; padding-bottom: 60px; }
+#langs .words { background: var(--ochre); color: var(--indigo); font-weight: 800; font-size: 104px; line-height: 1.16; }
+
+#weights { background: var(--paper); color: var(--indigo); align-items: stretch; padding: 70px 110px; }
+#weights div { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #e4dcc8; padding: 6px 0 10px; }
+#weights div:last-child { border: 0; }
+#weights b { font-size: 108px; line-height: 1.02; }
+#weights small { font-size: 30px; font-weight: 500; color: var(--camwood); }
+
+#build { background: var(--starch); color: var(--indigo); justify-content: flex-start; padding: 60px 70px; }
+#build header { width: 100%; display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 50px; text-align: left; border-top: 3px solid var(--indigo); padding-top: 26px; font-size: 26px; line-height: 1.34; }
+#build header b { display: block; font-size: 34px; font-weight: 800; }
+#build header em { font-style: normal; color: var(--camwood); font-weight: 800; }
+#build svg { margin-top: 10px; width: 1260px; height: 700px; }
+
+#stack { background: var(--camwood); color: var(--starch); font-weight: 800; font-size: 138px; line-height: 1.06; }
+#stack span:first-child { color: var(--ochre); }
+
+#chars { background: var(--paper); color: var(--indigo); padding: 0 120px; }
+#chars p { font-size: 70px; line-height: 1.18; font-weight: 700; word-break: break-all; letter-spacing: .02em; }
+
+#mix .words { background: var(--indigo); color: var(--ochre); font-weight: 700; font-size: 92px; line-height: 1.14; }
+#mix .soup { background: var(--starch); color: var(--camwood); font-weight: 800; font-size: 150px; line-height: 1.12; letter-spacing: .04em; }
+
+#end { background: var(--indigo); color: var(--starch); }
+#end .x { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 1500px; line-height: 1; color: var(--camwood); font-weight: 800; }
+#end .top, #end .bottom { position: relative; font-weight: 800; font-size: 120px; line-height: 1; }
+#end .gap { height: 330px; }
+#end .bottom { display: flex; justify-content: space-between; width: 1060px; font-size: 96px; text-align: left; }
+#end .bottom span:last-child { text-align: right; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="hero">
+  <div class="x">×</div>
+  <div class="top caps">Introducing<br>a free variable<br>brush typeface</div>
+  <h1>Eleko</h1>
+  <div class="bottom caps">Drawn from Nsibidi marks<br>and adire cloth<br>by Chiziaruhoma Ogbonda</div>
+</section>
+
+<section class="slide" id="about">
+  <p>Eleko is a brush display typeface drawn from the marks people have written on cloth, walls and skin across southern Nigeria. Its name comes from adire eleko, the Yoruba craft of painting cassava starch onto cloth before it meets the indigo dye.</p>
+  <p>Every letter is one stroke that swells on the turn and thins on the run. Curls end in the same spiral, round counters keep a single seed dot, and the weight runs from a fine 300 to a heavy 800.</p>
+</section>
+
+<section class="slide split" id="langs">
+  <div class="frame"><span>Ọ</span></div>
+  <div class="words"><span>Ìbàdàn</span><span>Ọ̀ṣun Àṣẹ</span><span>Ƙasa Ƴanci</span><span>Ụlọ Ọnwa</span><span>Ɓaƙi Ɗaki</span><span>Việt Nam</span></div>
+</section>
+
+<section class="slide" id="weights">
+  <div><b style="font-weight:800">Indigo pits</b><small>ExtraBold 800</small></div>
+  <div><b style="font-weight:700">Indigo pits</b><small>Bold 700</small></div>
+  <div><b style="font-weight:600">Indigo pits</b><small>SemiBold 600</small></div>
+  <div><b style="font-weight:500">Indigo pits</b><small>Medium 500</small></div>
+  <div><b style="font-weight:400">Indigo pits</b><small>Regular 400</small></div>
+  <div><b style="font-weight:300">Indigo pits</b><small>Light 300</small></div>
+</section>
+
+<section class="slide" id="build">
+  <header>
+    <div><b>Eleko</b>2026</div>
+    <div><em>Stroke</em> Each letter is drawn as the path a brush follows. The red line is that path, and the outline is the brush swept along it.</div>
+    <div><em>Weight</em> Every weight sweeps the same path with a wider or narrower brush, so Light and ExtraBold share one skeleton.</div>
+  </header>
+  <svg id="skeleton" viewBox="0 0 1260 700"></svg>
+</section>
+
+<section class="slide" id="stack">
+  <span>Itoku Market</span><span>Starch&amp;Indigo</span><span>Ofe Owerri</span><span>Calabar Road</span><span>Ìbàdàn Days</span>
+</section>
+
+<section class="slide" id="chars">
+  <p>AÁÀÂÄẸƁBCÇDƊEÉÈẸ̀ƐFGHIÍÌỊJKƘLŁMNŃǸŊƝOÓÒỌ̀ƆØPQRSṢTUÚÙỤVWXYƳZ aáàâäẹbɓcçdɗeéèẹ̀ɛfghiíìịjkƙlłmnńǹŋɲoóòọ̀ɔøpqrsṣtuúùụvwxyƴz 0123456789 &amp;@!?#%*₦$€£¥₹</p>
+</section>
+
+<section class="slide split" id="mix">
+  <div class="words"><span>Southern Nigeria</span><span>Adire Eleko</span><span>Cassava Starch</span><span>Indigo Dye</span><span>Seed Dots</span><span>Spiral Ends</span></div>
+  <div class="soup"><span>ẸƁ&amp;ƙ!</span><span>@Ŋ₦?ọ̀</span><span>Ụ€%Ʒ9</span><span>#ƳɛɗŁ</span></div>
+</section>
+
+<section class="slide" id="end">
+  <div class="x">×</div>
+  <div class="top caps">Eleko v1.0<br>free and open</div>
+  <div class="gap"></div>
+  <div class="bottom caps"><span>Github<br>Zfinix</span><span>Open font<br>license</span></div>
+</section>
+
+<script>
+fetch("skeleton.json").then(r => r.json()).then(glyphs => {
+  const svg = document.getElementById("skeleton");
+  const scale = 0.44, base = 500, ns = "http://www.w3.org/2000/svg";
+  const total = glyphs.reduce((s, g) => s + g.width, 0) * scale;
+  let x = (1260 - total) / 2;
+  const add = (tag, attrs) => { const el = document.createElementNS(ns, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
+  const guides = [["Ascender", 712], ["Cap height", 648], ["x-height", 455], ["Baseline", 0], ["Descender", -190]];
+  for (const [label, y] of guides) {
+    const yy = base - y * scale;
+    add("line", { x1: 0, x2: 1260, y1: yy, y2: yy, stroke: "#b5452b", "stroke-width": 1 });
+    const t = add("text", { x: 0, y: yy - 8, fill: "#b5452b", "font-size": 18, "font-family": "Eleko", "font-weight": 600 });
+    t.textContent = label;
+  }
+  for (const g of glyphs) {
+    const gx = x;
+    add("line", { x1: gx, x2: gx, y1: 60, y2: 690, stroke: "#b5452b", "stroke-width": 1, "stroke-opacity": .5 });
+    add("path", { d: g.outline, transform: `translate(${gx} ${base}) scale(${scale} ${-scale})`, fill: "none", stroke: "#1f2a66", "stroke-width": 2 / scale });
+    for (const line of g.lines) {
+      add("polyline", { points: line.map(([px, py]) => `${gx + px * scale},${base - py * scale}`).join(" "), fill: "none", stroke: "#b5452b", "stroke-width": 3, "stroke-linecap": "round" });
+    }
+    for (const [dx, dy, r] of g.dots) add("circle", { cx: gx + dx * scale, cy: base - dy * scale, r: 5, fill: "#b5452b" });
+    x += g.width * scale;
+  }
+  add("line", { x1: x, x2: x, y1: 60, y2: 690, stroke: "#b5452b", "stroke-width": 1, "stroke-opacity": .5 });
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

@@ -1246,6 +1246,13 @@ def _gstroke(m):
     hbar(m, 240, 480, 10)
 
 
+@glyph("\u20A6", 50, 50)
+def _naira(m):
+    _N(m)
+    hbar(m, -70, 520, 420)
+    hbar(m, -70, 520, 290)
+
+
 @glyph("\u20B9", 40, 40)
 def _rupee(m):
     hbar(m, 0, 420, T)
@@ -1308,11 +1315,11 @@ def _nhookleft(m):
 
 
 def hook_left(m, x, y0, y1):
-    m.stroke(x, y0, start=0.8, end=0.7).c(x - 16, 250, x - 16, 450, x, y1 - 40).c(x + 8, y1 + 70, x - 80, y1 + 110, x - 150, y1 + 40).curl(46, 400, 1)
+    m.stroke(x, y0, start=0.8, end=0.35).c(x - 16, 250, x - 16, 450, x, y1 - 40).c(x + 10, y1 + 90, x - 110, y1 + 140, x - 210, y1 + 30)
 
 
 def hook_right(m, x, y0, y1):
-    m.stroke(x, y0, start=0.8, end=0.7).c(x - 8, 250, x - 8, 450, x, y1 - 60).c(x - 6, y1 + 50, x + 90, y1 + 90, x + 150, y1 + 20).curl(46, 400, -1)
+    m.stroke(x, y0, start=0.8, end=0.35).c(x - 8, 250, x - 8, 450, x, y1 - 60).c(x - 6, y1 + 80, x + 120, y1 + 130, x + 210, y1 + 20)
 
 
 @glyph("\u0181", 40, 40)
@@ -1338,7 +1345,7 @@ def _Dhook(m):
 def _dhook(m):
     bowl(m)
     flick(m.stroke(366, ASC - 40, start=0.6, end=0.5).c(357, 500, 357, 250, 366, B + 26), 366)
-    m.stroke(362, ASC - 80, start=0.9, end=0.7).c(360, ASC + 20, 456, ASC + 60, 516, ASC - 10).curl(46, 400, -1)
+    m.stroke(362, ASC - 80, start=0.9, end=0.35).c(360, ASC + 40, 476, ASC + 90, 566, ASC - 10)
 
 
 @glyph("\u0198", 70, 20)
@@ -1357,14 +1364,14 @@ def _khook(m):
 def _Yhook(m):
     m.stroke(0, T, start=0.55, end=0.7, soft=24).c(20, 470, 160, 340, 270, 330)
     m.stroke(540, T, start=0.55, end=0.6, soft=24).c(520, 470, 380, 330, 270, 320).c(250, 220, 290, 140, 270, B)
-    m.stroke(536, T - 40, start=0.9, end=0.7).c(540, T + 50, 620, T + 80, 690, T + 10).curl(46, 400, -1)
+    m.stroke(536, T - 40, start=0.9, end=0.35).c(540, T + 70, 650, T + 110, 740, T + 10)
 
 
 @glyph("\u01B4", 25, 25)
 def _yhook(m):
     m.stroke(0, XT, start=0.55, end=0.7, soft=24).c(30, 300, 120, 160, 200, 130)
     m.stroke(395, XT, start=0.55, end=0.4, soft=24).c(360, 250, 240, -20, 120, -120).curl(52, 420, -1)
-    m.stroke(392, XT - 40, start=0.9, end=0.7).c(396, XT + 50, 476, XT + 80, 546, XT + 10).curl(46, 400, -1)
+    m.stroke(392, XT - 40, start=0.9, end=0.35).c(396, XT + 70, 506, XT + 110, 596, XT + 10)
 
 
 @glyph("\u019F", 45, 45)
