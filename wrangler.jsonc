@@ -1,0 +1,9 @@
+{
+  "name": "eleko",
+  "account_id": "e4a3fdbae140dc1895528888a3a723c5",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "eleko.chizi.app", "custom_domain": true }],
+  "assets": {
+    "directory": "./site"
+  }
+}
