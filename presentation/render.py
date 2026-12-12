@@ -1026,14 +1026,40 @@ def bolts():
     camera((1.05, -2.45, 0.85), (0.15, 0.1, 0.12), lens=50, fstop=5.6)
 
 
+def textured_wall(name, size, loc, asset, repeats, strength=0.05, cuts=(480, 160)):
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=cuts[0], y_subdivisions=cuts[1], size=1, location=loc, rotation=(math.radians(90), 0, 0))
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = (size[0], size[1], 1)
+    bpy.ops.object.transform_apply(scale=True)
+    img = bpy.data.textures.new(f"{name}-height", "IMAGE")
+    img.image = bpy.data.images.load(str(TEX / f"{asset}_disp_2k.jpg"), check_existing=True)
+    img.image.colorspace_settings.name = "Non-Color"
+    img.extension = "REPEAT"
+    img.repeat_x, img.repeat_y = (max(1, round(r)) for r in repeats)
+    disp = obj.modifiers.new("height", "DISPLACE")
+    disp.texture = img
+    disp.texture_coords = "UV"
+    disp.strength = strength
+    disp.mid_level = 0.5
+    obj.data.materials.append(pbr(f"{name}-mat", asset, scale=repeats, bump=0.4))
+    bpy.ops.object.shade_smooth()
+    return obj
+
+
 def line():
     scene = reset()
     scene.cycles.samples = 48 if QUALITY == "draft" else 512
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Punchy"
-    scene.view_settings.exposure = -0.3
+    scene.view_settings.exposure = 0.1
     plane("ground", (12, 12), (0, 0, 0), pbr("laterite", "cracked_red_ground", scale=(5, 5), bump=0.4))
-    plane("wall", (12, 4), (0, 1.6, 2.0), pbr("clay", "clay_plaster", scale=(5, 1.8), bump=0.35), rot=(90, 0, 0))
+    textured_wall("wall", (12, 3.6), (0, 1.6, 1.8), "clay_block_wall", (6, 2), 0.06)
+    textured_wall("plinth", (12, 0.55), (0, 1.5, 0.27), "clay_plaster", (8, 1), 0.03, (400, 30))
+    box("plinth-top", (12, 0.1, 0.04), (0, 1.53, 0.56), pbr("plinth-cap", "clay_plaster", coords="Object", scale=(2, 2)), bevel=0.01)
+    box("eave", (12, 0.8, 0.07), (0, 1.25, 3.05), material("eave", (0.16, 0.1, 0.07), 0.7, bump=(200, 0.2)))
+    for i in range(13):
+        box(f"rafter{i}", (0.07, 0.85, 0.1), (i * 0.9 - 5.4, 1.22, 2.98), wood("rafter", (0.2, 0.2)), bevel=0.005)
     timber = wood("pole", (0.2, 2.0))
     for x in (-2.4, 2.4):
         box(f"pole{x}", (0.08, 0.08, 2.3), (x, 0, 1.15), timber, bevel=0.01)
@@ -1053,9 +1079,9 @@ def line():
     turb.field.strength = 6
     turb.field.size = 0.6
     simulate(80)
-    sun((40, 0, -24), 6.5, 0.7, (1.0, 0.9, 0.76))
-    hdri(TEX / "kloofendal_2k.hdr", 0.8, 0)
-    camera((1.6, -5.2, 1.5), (0.0, 0.3, 1.25), lens=40, fstop=8)
+    sun((50, 0, -68), 6.5, 0.6, (1.0, 0.88, 0.72))
+    hdri(TEX / "kloofendal_2k.hdr", 0.7, 0)
+    camera((1.6, -5.2, 1.5), (0.0, 0.3, 1.3), lens=40, fstop=8)
 
 
 def stack():
