@@ -11,6 +11,9 @@ sources/Eleko.designspace: build/masters.json scripts/kern.py scripts/ufo.py sou
 fonts/variable/Eleko[wght].ttf: sources/Eleko.designspace scripts/compile.py
 	$(PY) scripts/compile.py
 	cp "fonts/variable/Eleko[wght].ttf" site/fonts/Eleko.ttf
+	mkdir -p site/download
+	rm -f site/download/Eleko.zip
+	zip -j -q site/download/Eleko.zip "fonts/variable/Eleko[wght].ttf" OFL.txt
 
 gftools:
 	gftools builder sources/config.yaml

@@ -29,8 +29,13 @@ header a { color: inherit; text-decoration: none; transition: color .15s; }
 
 .hero { padding: 12vh 0 14vh; }
 .hero h1 { font-size: clamp(120px, 24vw, 340px); line-height: .9; letter-spacing: -.01em; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px 48px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 48px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
 .meta b { display: block; color: var(--ink); font-weight: 500; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 48px; color: var(--muted); }
+.dl { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; transition: transform .16s var(--ease), opacity .15s; }
+.dl:active { transform: scale(.97); }
+@media (hover: hover) { .dl:hover { opacity: .85; } }
+header a.nav-dl { color: var(--ink); font-weight: 500; }
 
 section { padding: 120px 0; border-top: 1px solid var(--line); }
 .label { color: var(--muted); margin-bottom: 40px; }
@@ -76,14 +81,15 @@ footer { padding: 56px 0 72px; border-top: 1px solid var(--line); display: flex;
 <div class="wrap">
   <header>
     <span class="eleko">Eleko</span>
-    <nav><a href="#type">Type</a><a href="#sizes">Sizes</a><a href="#glyphs">Glyphs</a></nav>
+    <nav><a href="#type">Type</a><a href="#sizes">Sizes</a><a href="#glyphs">Glyphs</a><a class="nav-dl" href="download/Eleko.zip" download>Download</a></nav>
   </header>
 
   <div class="hero">
     <h1 class="eleko">Eleko</h1>
+    <div class="get"><a class="dl" href="download/Eleko.zip" download>Download Eleko</a><span>Variable TTF and OFL license, free for any use</span></div>
     <div class="meta">
       <div><b>Variable</b>Light 300 to ExtraBold 800</div>
-      <div><b>505 glyphs</b>Latin and African Latin</div>
+      <div><b>506 glyphs</b>Latin and African Latin</div>
       <div><b>Display</b>Best from 48px up</div>
       <div><b>Drawn from</b>Nsibidi marks and adire cloth</div>
     </div>
